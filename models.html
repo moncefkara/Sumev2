@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <title>SUME | Modèles</title>
+    <meta
+      name="description"
+      content="Découvrez les modèles SUME Classico, Electro et Glide avec leurs vues et caractéristiques."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        corePlugins: {
+          preflight: false,
+        },
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "SF Pro Text",
+                "Inter",
+                "system-ui",
+                "sans-serif",
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.2.0",
+          "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+          "framer-motion": "https://esm.sh/framer-motion@10.18.0?external=react,react-dom",
+          "lucide-react": "https://esm.sh/lucide-react@0.468.0?external=react"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="backend.js" defer></script>
+    <script src="script.js" defer></script>
+    <script type="module" src="models-showcase.js?v=4"></script>
+  </head>
+  <body data-page="models">
+    <div class="page-root">
+      <div data-site-header></div>
+
+      <main class="content-shell models-spatial-shell">
+        <div id="bike-model-showcase-root">
+          <section class="models-react-fallback">
+            <h1>Meet the SUME fleet.</h1>
+            <div class="landing-fleet-grid">
+              <div class="landing-fleet-model">
+                <img src="assets/classico-bike.png?v=2" width="1536" height="1024" alt="Classico city bike with a teal front basket" loading="lazy" />
+                <span class="landing-fleet-caption"><strong>Classico</strong></span>
+              </div>
+              <div class="landing-fleet-model">
+                <img src="assets/electro-bike.png?v=2" width="1536" height="1024" alt="Electro e-bike with a teal front basket and rear rack" loading="lazy" />
+                <span class="landing-fleet-caption"><strong>Electro</strong></span>
+              </div>
+              <div class="landing-fleet-model">
+                <img src="assets/glide-scooter.png?v=2" width="1199" height="1312" alt="Glide electric scooter with a teal stem and black deck" loading="lazy" />
+                <span class="landing-fleet-caption"><strong>Glide</strong></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div data-site-footer></div>
+    </div>
+
+    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

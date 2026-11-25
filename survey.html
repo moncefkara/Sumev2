@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <title>SUME Survey | Brand New Day</title>
+    <meta
+      name="description"
+      content="Help SUME shape an Algerian e-bike platform through rider feedback on pricing, usage, equipment, and city needs."
+    />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="backend.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body data-page="survey">
+    <div class="page-root">
+      <div data-site-header></div>
+
+      <main class="content-shell survey-shell">
+        <header class="survey-intro">
+          <p class="section-label" data-i18n="survey.badge">Rider survey</p>
+          <h1 data-i18n="survey.title">Help shape SUME for the Algerian market.</h1>
+          <p data-i18n="survey.text">We are collecting real rider needs on price, equipment, habits, and how SUME could fit daily life.</p>
+        </header>
+
+        <form id="survey-form" class="survey-flow">
+          <div class="survey-progress" data-survey-progress hidden>
+            <div class="survey-progress__meta">
+              <p><span data-i18n="survey.flow.question">Question</span> <bdi data-survey-count></bdi></p>
+              <span data-survey-optional data-i18n="survey.flow.optional" hidden>Optional</span>
+            </div>
+            <progress value="1" max="14" aria-label="Survey progress" data-i18n-aria-label="survey.flow.progress"></progress>
+          </div>
+
+          <div class="survey-step" data-survey-step>
+            <fieldset class="survey-options">
+              <legend data-survey-title tabindex="-1" data-i18n="survey.frequencyLabel">How often do you use bikes?</legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="bikeUsage" value="daily" required />
+                  <span data-i18n="survey.frequency.daily">Daily</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="bikeUsage" value="weekly" />
+                  <span data-i18n="survey.frequency.weekly">Weekly</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="bikeUsage" value="monthly" />
+                  <span data-i18n="survey.frequency.monthly">Monthly</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="bikeUsage" value="never" />
+                  <span data-i18n="survey.frequency.never">Never</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="survey-step" data-survey-step>
+            <fieldset class="survey-options">
+              <legend data-survey-title tabindex="-1" data-i18n="survey.priceLabel">How much would you pay for a ride?</legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="ridePrice" value="100to200" required />
+                  <span data-i18n="survey.price.100to200">100 to 200 DZD</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ridePrice" value="200to400" />
+                  <span data-i18n="survey.price.200to400">200 to 400 DZD</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ridePrice" value="400to700" />
+                  <span data-i18n="survey.price.400to700">400 to 700 DZD</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ridePrice" value="700plus" />
+                  <span data-i18n="survey.price.700plus">700 DZD and more</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="survey-step" data-survey-step>
+            <div class="field-group" role="group" aria-labelledby="survey-preference-title">
+              <span class="group-label" id="survey-preference-title" data-survey-title tabindex="-1" data-i18n="survey.preferenceLabel">Which bike type would you prefer?</span>
+              <div class="choice-grid choice-grid-three">
+                <label class="choice-card">
+                  <input type="radio" name="bikePreference" value="electric" required />
+                  <span data-i18n="survey.pref.electric">Electric</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="bikePreference" value="classic" />
+                  <span data-i18n="survey.pref.classic">Classic</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="bikePreference" value="both" />
+                  <span data-i18n="survey.pref.both">Both</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="survey-step" data-survey-step data-optional>
+            <div class="field-group" role="group" aria-labelledby="survey-equipment-title">
+              <span class="group-label" id="survey-equipment-title" data-survey-title tabindex="-1" data-i18n="survey.equipmentLabel">Which extras would you need?</span>
+              <div class="choice-grid">
+                <label class="choice-card checkbox-card">
+                  <input type="checkbox" name="equipment" value="babySeat" />
+                  <span data-i18n="survey.equipment.baby">Baby seat</span>
+                </label>
+                <label class="choice-card checkbox-card">
+                  <input type="checkbox" name="equipment" value="storageDeck" />
+                  <span data-i18n="survey.equipment.storage">Storage deck</span>
+                </label>
+                <label class="choice-card checkbox-card">
+                  <input type="checkbox" name="equipment" value="frontBasket" />
+                  <span data-i18n="survey.equipment.basket">Front basket</span>
+                </label>
+              </div>
+              <label class="field">
+                <span data-i18n="survey.otherLabel">Other equipment</span>
+                <input type="text" name="equipmentOther" data-i18n-placeholder="survey.otherPlaceholder" placeholder="Tell us what you need" />
+              </label>
+            </div>
+          </div>
+
+          <div class="survey-step" data-survey-step>
+            <fieldset class="survey-options">
+              <legend data-survey-title tabindex="-1" data-i18n="survey.useLabel">What would you mainly use it for?</legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="purpose" value="work" required />
+                  <span data-i18n="survey.use.work">Work</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="purpose" value="school" />
+                  <span data-i18n="survey.use.school">School</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="purpose" value="fitness" />
+                  <span data-i18n="survey.use.fitness">Fitness</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="purpose" value="other" />
+                  <span data-i18n="survey.use.other">Other</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="survey-step" data-survey-step>
+            <fieldset class="survey-options">
+              <legend data-survey-title tabindex="-1" data-i18n="survey.replaceLabel">Would SUME replace public transport for you?</legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="replaceTransport" value="full" required />
+                  <span data-i18n="survey.replace.full">Yes, completely</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="replaceTransport" value="partial" />
+                  <span data-i18n="survey.replace.partial">Yes, partially</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="replaceTransport" value="depends" />
+                  <span data-i18n="survey.replace.depends">Maybe, depending on conditions</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="replaceTransport" value="no" />
+                  <span data-i18n="survey.replace.no">No</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="survey-step" data-survey-step data-optional>
+            <label class="field">
+              <span data-survey-title tabindex="-1" data-i18n="survey.suggestionLabel">What else should SUME add?</span>
+              <textarea
+                name="suggestion"
+                rows="5"
+                data-i18n-placeholder="survey.suggestionPlaceholder"
+                placeholder="Share a suggestion or concern"
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="survey-step" data-survey-step data-survey-map-step>
+            <h2 data-survey-title tabindex="-1" data-i18n="survey.mapTitle">Map your ideal SUME points</h2>
+            <p class="map-note" data-i18n="survey.mapText">
+              Click on the Algiers map to drop as many points as you want for your routes, pickup areas, or destinations.
+            </p>
+            <div class="survey-map-shell">
+              <div id="survey-map" class="survey-map" aria-label="Interactive map centered on Algiers"></div>
+            </div>
+            <div class="survey-map-toolbar">
+              <p class="map-note" data-i18n="survey.mapHint">
+                Each click adds a marker. Use the clear action if you want to start again.
+              </p>
+              <div class="survey-map-actions">
+                <div class="survey-map-count">
+                  <span data-i18n="survey.mapCountLabel">Selected points</span>
+                  <strong id="survey-map-count">0</strong>
+                </div>
+                <button class="button button-secondary button-compact" id="survey-map-center" type="button" data-i18n="survey.flow.markCenter">Mark map center</button>
+                <button class="button button-secondary button-compact" id="survey-map-clear" type="button" data-i18n="survey.mapClear">
+                  Clear markers
+                </button>
+              </div>
+            </div>
+            <div id="survey-map-points" class="map-point-list" aria-live="polite"></div>
+          </div>
+
+          <div class="survey-step" data-survey-step>
+            <fieldset class="survey-options">
+              <legend data-survey-title tabindex="-1" data-i18n="survey.categoryLabel">Category</legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="category" value="student" required />
+                  <span data-i18n="survey.category.student">Student</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="category" value="worker" />
+                  <span data-i18n="survey.category.worker">Worker</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="category" value="retired" />
+                  <span data-i18n="survey.category.retired">Retired</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="category" value="freelancer" />
+                  <span data-i18n="survey.category.freelancer">Freelancer</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="category" value="other" />
+                  <span data-i18n="survey.category.other">Other</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="survey-step" data-survey-step>
+            <fieldset class="survey-options">
+              <legend data-survey-title tabindex="-1" data-i18n="survey.ageLabel">Age</legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="ageRange" value="under18" required />
+                  <span data-i18n="survey.age.under18">Less than 18</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ageRange" value="18to24" />
+                  <span data-i18n="survey.age.18to24">18 to 24</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ageRange" value="25to34" />
+                  <span data-i18n="survey.age.25to34">25 to 34</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ageRange" value="35to49" />
+                  <span data-i18n="survey.age.35to49">35 to 49</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ageRange" value="50plus" />
+                  <span data-i18n="survey.age.50plus">50 and above</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="survey-step" data-survey-step data-optional>
+            <label class="field">
+              <span data-survey-title tabindex="-1" data-i18n="survey.nameLabel">Full name</span>
+              <input type="text" name="name" autocomplete="name" data-i18n-placeholder="survey.namePlaceholder" placeholder="Your name" />
+            </label>
+          </div>
+
+          <div class="survey-step" data-survey-step data-optional>
+            <label class="field">
+              <span data-survey-title tabindex="-1" data-i18n="survey.emailLabel">Email</span>
+              <input type="email" name="email" autocomplete="email" data-i18n-placeholder="survey.emailPlaceholder" placeholder="name@email.com" />
+            </label>
+          </div>
+
+          <div class="survey-step" data-survey-step data-optional>
+            <label class="toggle-row">
+              <input type="checkbox" name="betaTester" />
+              <span class="toggle-copy">
+                <span data-survey-title tabindex="-1" data-i18n="survey.beta">Become a beta tester</span>
+                <span class="survey-choice-note" data-i18n="survey.betaHint">Get early access to the first SUME rider experience and share feedback before launch.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="survey-step" data-survey-step data-optional>
+            <label class="toggle-row">
+              <input type="checkbox" name="receiveUpdates" />
+              <span class="toggle-copy">
+                <span data-survey-title tabindex="-1" data-i18n="survey.updates">Receive updates via email</span>
+                <span class="survey-choice-note" data-i18n="survey.updatesHint">Receive launch news, pilot-city updates, and progress notes from the team.</span>
+              </span>
+            </label>
+          </div>
+
+          <p id="survey-status" class="survey-status" role="status"></p>
+          <div class="survey-controls">
+            <button class="button button-secondary" type="button" data-survey-back data-i18n="survey.flow.back" hidden>Back</button>
+            <button class="button button-accent" type="submit" data-survey-next data-i18n="survey.submit">Submit response</button>
+          </div>
+        </form>
+
+        <section class="survey-confirmation" data-survey-confirmation hidden>
+          <span class="survey-confirmation__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+          <h2 tabindex="-1" data-i18n="survey.flow.thanks">Thanks for shaping SUME.</h2>
+          <p data-i18n="messages.surveySaved">Survey response recorded.</p>
+          <div id="survey-submission-panel" class="submission-panel is-hidden" aria-live="polite">
+            <div class="section-head compact submission-head">
+              <p class="section-label" data-i18n="survey.submittedLabel">Latest submission</p>
+              <h3 data-i18n="survey.submittedTitle">Saved map points</h3>
+            </div>
+            <p class="map-note" data-i18n="survey.submittedText">
+              These points were saved with the most recent survey response.
+            </p>
+            <div id="survey-submitted-points" class="map-point-list"></div>
+            <div class="submission-section">
+              <p class="section-label" data-i18n="survey.topAreasLabel">Top areas</p>
+              <p class="map-note" data-i18n="survey.topAreasText">
+                Most selected places across saved survey responses.
+              </p>
+              <div id="survey-top-areas" class="map-point-list"></div>
+            </div>
+          </div>
+          <a class="button button-secondary" href="index.html" data-i18n="nav.home">Home</a>
+        </section>
+      </main>
+
+      <div data-site-footer></div>
+    </div>
+
+    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

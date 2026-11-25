@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <title>Accounts | SUME</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="backend.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="account.js" defer></script>
+  </head>
+  <body data-page="account">
+    <div class="page-root">
+      <div data-site-header></div>
+      <main class="content-shell editorial-flow account-flow">
+        <section class="editorial-intro reveal">
+          <h1 class="hero-title page-title" data-i18n="account.title">SUME account</h1>
+        </section>
+        <section class="editorial-chapter" id="account-access">
+          <p class="body-copy" data-i18n="account.text">This is a prototype. Rider accounts are stored in this browser. Use a test password.</p>
+          <div class="account-modes">
+            <button class="button button-accent" type="button" data-account-mode="register" aria-controls="account-register" aria-pressed="true" data-i18n="nav.riderAccount">Sign Up</button>
+            <button class="button button-secondary" type="button" data-account-mode="login" aria-controls="account-login" aria-pressed="false" data-i18n="account.login">Log In</button>
+          </div>
+          <form id="account-register" class="form-grid" method="post">
+            <label class="field">
+              <span data-i18n="account.email">Email</span>
+              <input type="email" name="email" autocomplete="username" maxlength="254" required />
+            </label>
+            <label class="field">
+              <span data-i18n="account.password">Password</span>
+              <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+            </label>
+            <button class="button button-accent" type="submit" data-i18n="account.create">Create rider account</button>
+          </form>
+          <form id="account-login" class="form-grid" method="post" hidden>
+            <label class="field">
+              <span data-i18n="account.email">Email</span>
+              <input type="email" name="email" autocomplete="username" required />
+            </label>
+            <label class="field">
+              <span data-i18n="account.password">Password</span>
+              <input type="password" name="password" autocomplete="current-password" required />
+            </label>
+            <button class="button button-accent" type="submit" data-i18n="account.login">Log In</button>
+          </form>
+        </section>
+        <section id="account-session" class="editorial-chapter" hidden>
+          <div class="section-head compact">
+            <h2 data-i18n="account.signedIn">Signed in</h2>
+            <p id="account-email" dir="auto"></p>
+          </div>
+          <div class="account-modes">
+            <a class="button button-accent" href="index.html#app" data-i18n="account.appLink">Explore the SUME app</a>
+            <button class="button button-secondary" type="button" id="account-logout" data-i18n="account.logout">Log Out</button>
+          </div>
+        </section>
+        <p id="account-message" role="status" hidden></p>
+      </main>
+      <div data-site-footer></div>
+    </div>
+    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
