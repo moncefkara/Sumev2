@@ -7660,26 +7660,9 @@ html[dir="rtl"] .landing-fleet-arrow {
   }
 
   .landing-hero {
-    align-items: start;
     width: auto;
-    min-height: 0;
     margin-inline: -14px;
-    padding: max(118px, calc(56.25vw - 42px)) 16px 28px;
-  }
-
-  .landing-hero-photo,
-  .landing-hero::before {
-    inset-block-end: auto;
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-
-  .landing-hero-photo {
-    object-position: center;
-  }
-
-  .landing-hero::before {
-    background: rgb(0 0 0 / 0.14);
+    padding: 112px 16px 28px;
   }
 
   .landing-hero-title {
