@@ -62,6 +62,50 @@ const BIKE_MODEL_DATA = {
 };
 
 const MODEL_IDS = Object.keys(BIKE_MODEL_DATA);
+const MODEL_COPY = {
+  fr: {
+    eyebrow: "Gamme SUME",
+    specsTitle: "Caractéristiques",
+    classico: ["Vélo de ville", "Un vélo simple et fiable pour les petits trajets et les déplacements de tous les jours.", "Vélo Classico avec un panier avant turquoise"],
+    electro: ["Vélo à assistance électrique", "L’assistance au pédalage facilite les montées et les trajets plus longs.", "Vélo électrique Electro avec panier avant et porte-bagages arrière"],
+    glide: ["Trottinette électrique", "Une trottinette compacte pour les petits trajets en ville.", "Trottinette Glide avec une colonne turquoise et un plateau noir"],
+    terms: {
+      Power: "Propulsion", Frame: "Cadre", Cargo: "Rangement", Parking: "Stationnement",
+      Cockpit: "Commandes", Lighting: "Éclairage", "Riding position": "Position de conduite",
+      "Pedal-powered": "Pédalage sans assistance", "Step-through": "Cadre ouvert",
+      "Front basket and rear rack": "Panier avant et porte-bagages arrière",
+      "Center stand": "Béquille centrale", "Electric pedal assist": "Assistance au pédalage",
+      "Handlebar display": "Écran au guidon", "Front headlight": "Phare avant",
+      "Electric motor": "Moteur électrique", "Stand-up deck": "Plateau pour rouler debout",
+    },
+  },
+  ar: {
+    eyebrow: "طرازات SUME",
+    specsTitle: "المواصفات",
+    classico: ["دراجة للمدينة", "دراجة بسيطة وعملية للمشاوير القصيرة والتنقّل اليومي.", "دراجة Classico بسلة أمامية فيروزية"],
+    electro: ["دراجة بمساعدة كهربائية", "تسهّل مساعدة الدوّاسات صعود المرتفعات وقطع مسافات أطول.", "دراجة Electro الكهربائية بسلة أمامية وحامل أمتعة خلفي"],
+    glide: ["سكوتر كهربائي", "سكوتر مدمج للمشاوير القصيرة داخل المدينة.", "سكوتر Glide بعمود توجيه فيروزي ومنصّة سوداء"],
+    terms: {
+      Power: "طريقة الدفع", Frame: "الهيكل", Cargo: "حمل الأمتعة", Parking: "الركن",
+      Cockpit: "التحكّم", Lighting: "الإضاءة", "Riding position": "وضعية القيادة",
+      "Pedal-powered": "دوّاسات دون مساعدة كهربائية", "Step-through": "هيكل مفتوح",
+      "Front basket and rear rack": "سلّة أمامية وحامل أمتعة خلفي",
+      "Center stand": "مسند مركزي", "Electric pedal assist": "مساعدة كهربائية عند استخدام الدوّاسات",
+      "Handlebar display": "شاشة على المقود", "Front headlight": "مصباح أمامي",
+      "Electric motor": "محرّك كهربائي", "Stand-up deck": "منصّة للقيادة وقوفًا",
+    },
+  },
+};
+
+function localizeModel(model, copy) {
+  if (!copy) return model;
+  const [category, description, imageAlt] = copy[model.id];
+  const specs = model.specs.map(({ label, value }) => ({
+    label: copy.terms[label] ?? label,
+    value: copy.terms[value] ?? value,
+  }));
+  return { ...model, category, description, imageAlt, specs };
+}
 
 function modelFromHash() {
   const id = window.location.hash.slice(1);
@@ -70,6 +114,7 @@ function modelFromHash() {
 
 function BikeModelShowcase() {
   const [activeId, setActiveId] = useState(() => modelFromHash() ?? "classico");
+  const [language, setModelLanguage] = useState(() => document.documentElement.lang);
   useEffect(() => {
     function syncModel() {
       const id = modelFromHash();
@@ -79,7 +124,17 @@ function BikeModelShowcase() {
     return () => window.removeEventListener("hashchange", syncModel);
   }, []);
 
-  const activeModel = BIKE_MODEL_DATA[activeId];
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncLanguage = () => setModelLanguage(root.lang);
+    const observer = new MutationObserver(syncLanguage);
+    observer.observe(root, { attributes: true, attributeFilter: ["lang"] });
+    syncLanguage();
+    return () => observer.disconnect();
+  }, []);
+
+  const copy = MODEL_COPY[language];
+  const activeModel = localizeModel(BIKE_MODEL_DATA[activeId], copy);
 
   return h(
     "section",
@@ -93,7 +148,7 @@ function BikeModelShowcase() {
     },
     h(
       "div",
-      { className: "relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center" },
+      { className: "spatial-model-layout relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center" },
       h(
         motion.div,
         {
@@ -102,7 +157,7 @@ function BikeModelShowcase() {
           animate: { opacity: 1, x: 0 },
           transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
         },
-        h("p", { className: "section-label" }, "SUME model"),
+        h("p", { className: "section-label" }, copy?.eyebrow ?? "SUME model"),
         h(
           motion.div,
           {
@@ -117,7 +172,7 @@ function BikeModelShowcase() {
         ),
       ),
       h(BikeVisual, { model: activeModel }),
-      h(BikeDetails, { model: activeModel }),
+      h(BikeDetails, { model: activeModel, title: copy?.specsTitle ?? "Model specs" }),
     ),
     h(ModelSwitcher, { activeId, onChange: setActiveId }),
   );
@@ -159,7 +214,7 @@ function BikeFallback({ model }) {
       className: "spatial-bike-fallback",
       viewBox: "0 0 820 420",
       role: "img",
-      "aria-label": `${model.title} SUME bike silhouette`,
+      "aria-label": model.imageAlt,
     },
     h("circle", { className: "spatial-bike-wheel", cx: "208", cy: "306", r: "84" }),
     h("circle", { className: "spatial-bike-wheel", cx: "610", cy: "306", r: "84" }),
@@ -178,7 +233,7 @@ function BikeFallback({ model }) {
   );
 }
 
-function BikeDetails({ model }) {
+function BikeDetails({ model, title }) {
   return h(
     motion.aside,
     {
@@ -188,7 +243,7 @@ function BikeDetails({ model }) {
       layout: true,
       transition: { layout: { duration: 0.42, ease: [0.16, 1, 0.3, 1] } },
     },
-    h("h2", { id: "model-specs-title", className: "spatial-specs-title" }, "Model specs"),
+    h("h2", { id: "model-specs-title", className: "spatial-specs-title" }, title),
     h(
       motion.dl,
       {

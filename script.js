@@ -37,6 +37,8 @@ const TRANSLATIONS = {
     'common.none': 'No signal yet',
     'nav.menu': 'Menu',
     'nav.language': 'Language',
+    'nav.systemLanguage': 'Device language',
+    'footer.socials': 'SUME on social media',
     'nav.home': 'Home',
     'nav.models': 'Models',
     'nav.survey': 'Survey',
@@ -161,6 +163,8 @@ Object.assign(TRANSLATIONS.fr, {
   'common.none': 'Aucun signal pour le moment',
   'nav.menu': 'Menu',
   'nav.language': 'Langue',
+  'nav.systemLanguage': 'Langue de l’appareil',
+  'footer.socials': 'SUME sur les réseaux sociaux',
   'nav.home': 'Accueil',
   'nav.models': 'Modeles',
   'nav.survey': 'Sondage',
@@ -525,6 +529,8 @@ Object.assign(TRANSLATIONS.ar, {
   'common.none': 'لا توجد إشارة بعد',
   'nav.menu': 'القائمة',
   'nav.language': 'اللغة',
+  'nav.systemLanguage': 'لغة الجهاز',
+  'footer.socials': 'SUME على شبكات التواصل الاجتماعي',
   'nav.home': 'الرئيسية',
   'nav.models': 'النماذج',
   'nav.survey': 'الاستبيان',
@@ -1362,6 +1368,105 @@ const OPTION_LABELS = {
   },
 };
 
+Object.assign(TRANSLATIONS.fr, {
+  'nav.riderAccount': 'Créer un compte',
+  'landing.homeAbout': 'Qui sommes-nous ?',
+  'landing.fleetTitle': 'Découvrez les vélos et trottinettes SUME',
+  'landing.appTitle': 'SUME à portée de main',
+  'landing.appPoint1': 'Trouvez la station la plus proche',
+  'landing.appPoint2': 'Choisissez votre vélo ou votre trottinette',
+  'landing.appPoint3': 'Ajoutez les accessoires dont vous avez besoin',
+  'landing.appPoint4': 'Réservez en quelques secondes',
+  'landing.launchText': 'Découvrez où ouvriront les premières stations.',
+  'landing.footerText': 'SUME facilite les trajets du quotidien à Alger avec des vélos et des trottinettes en libre-service.',
+  'about.title': 'Des trajets plus simples à Alger',
+  'about.systemLabel': 'Notre offre',
+  'about.systemTitle': 'Plusieurs véhicules pour les trajets du quotidien',
+  'about.systemText': 'SUME réunit vélos, trottinettes et accessoires dans une seule application, pour aller au travail, à l’école ou faire ses courses.',
+  'about.card1Title': 'La simplicité au quotidien',
+  'about.card2Title': 'À l’écoute des habitants',
+  'about.card2Text': 'Vos réponses et suggestions nous aident à fixer les tarifs, à choisir les emplacements des stations et à sélectionner les équipements.',
+  'about.ctaLabel': 'À vous de jouer',
+  'community.badge': 'Communauté',
+  'community.title': 'Imaginons SUME ensemble',
+  'community.text': 'Dites-nous ce qui faciliterait vos déplacements en Algérie : une station près de chez vous, un nouvel accessoire ou une autre idée.',
+  'community.formLabel': 'Proposer une idée',
+  'community.boardLabel': 'Les idées de la communauté',
+  'community.boardTitle': 'Dernières suggestions',
+  'community.boardText': 'Retrouvez ici les idées partagées par la communauté.',
+  'community.qaTitle': 'Vos questions sur SUME',
+  'contact.title': 'Contactez l’équipe SUME',
+  'contact.card2Title': 'Téléphone',
+  'contact.card3Title': 'Site pilote',
+  'contact.card3Text': 'Quartier de l’innovation à Alger, sur rendez-vous',
+  'support.title': 'Soutenez la mobilité de proximité à Alger',
+  'support.text': 'Nous cherchons des partenaires pour tester et déployer les premières stations SUME à Alger.',
+  'support.tier1Title': 'Soutien de la première heure',
+  'support.tier1Text': 'Suivez le projet, soutenez son lancement et aidez-nous à comprendre les besoins des habitants.',
+  'support.tier2Text': 'Universités, entreprises et acteurs locaux : testons SUME ensemble sur le terrain.',
+  'support.tier3Title': 'Partenaire stratégique',
+  'support.tier3Text': 'Investisseurs, mécènes et institutions : accompagnez le déploiement de SUME.',
+  'support.formLabel': 'Financement et partenariats',
+  'survey.badge': 'Enquête mobilité',
+  'survey.title': 'Aidez-nous à préparer le lancement de SUME en Algérie',
+  'survey.text': 'Parlez-nous de vos trajets, du prix que vous seriez prêt à payer et des équipements qui vous seraient utiles.',
+  'survey.equipmentLabel': 'Quels accessoires vous seraient utiles ?',
+  'survey.otherLabel': 'Autre équipement',
+  'survey.otherPlaceholder': 'Dites-nous ce dont vous avez besoin',
+  'survey.price.100to200': '100 à 200 DA',
+  'survey.price.200to400': '200 à 400 DA',
+  'survey.price.400to700': '400 à 700 DA',
+  'survey.price.700plus': '700 DA et plus',
+  'survey.age.18to24': '18 à 24 ans',
+  'survey.age.25to34': '25 à 34 ans',
+  'survey.age.35to49': '35 à 49 ans',
+  'survey.replace.full': 'Oui, complètement',
+  'survey.replace.depends': 'Peut-être, selon les conditions',
+  'survey.categoryLabel': 'Situation',
+  'survey.updates': 'Recevoir les nouvelles par e-mail',
+  'survey.updatesHint': 'Suivez le lancement, les villes pilotes et les prochaines étapes du projet.',
+});
+
+Object.assign(TRANSLATIONS.ar, {
+  'landing.fleetTitle': 'اكتشف دراجات وسكوترات SUME',
+  'landing.appLabel': 'تطبيق SUME',
+  'landing.appTitle': 'تنقّل مع SUME من هاتفك',
+  'landing.appPoint1': 'اعثر على أقرب محطة إليك',
+  'landing.appPoint2': 'اختر الدراجة أو السكوتر المناسب لك',
+  'landing.launchTitle': 'انطلاقتنا من الجزائر العاصمة',
+  'landing.launchText': 'تعرّف على مواقع المحطات الأولى.',
+  'landing.footerText': 'تسهّل SUME التنقّل اليومي في الجزائر العاصمة بدراجات وسكوترات متاحة للإيجار القصير.',
+  'about.title': 'تنقّل أسهل في الجزائر العاصمة',
+  'about.systemLabel': 'خدماتنا',
+  'about.systemTitle': 'خيارات تناسب تنقّلاتك اليومية',
+  'about.systemText': 'اختر دراجة أو سكوترًا وأضف التجهيزات التي تحتاجها من تطبيق واحد، سواء كنت ذاهبًا إلى العمل أو المدرسة أو لقضاء مشاويرك.',
+  'about.card1Title': 'تصميم بسيط وعملي',
+  'about.card2Title': 'نستمع إلى سكان المدينة',
+  'about.card2Text': 'تساعدنا إجاباتكم واقتراحاتكم على تحديد الأسعار واختيار مواقع المحطات والتجهيزات.',
+  'about.ctaLabel': 'شاركنا رأيك',
+  'about.ctaTitle': 'ساعدنا في التحضير لإطلاق SUME',
+  'community.title': 'لنطوّر SUME معًا',
+  'community.text': 'أخبرنا بما يسهّل تنقّلك في الجزائر: محطة قريبة، أو تجهيز جديد، أو أي فكرة أخرى.',
+  'community.boardLabel': 'أفكار المجتمع',
+  'community.boardText': 'تجد هنا الأفكار التي شاركها المستخدمون.',
+  'support.title': 'ساهم في تحسين التنقّل في الجزائر العاصمة',
+  'support.text': 'نبحث عن شركاء وداعمين لتجربة الخدمة وفتح أولى محطات SUME في العاصمة.',
+  'support.tier1Title': 'داعم منذ البداية',
+  'support.tier1Text': 'تابع تطوّر المشروع وساعدنا على فهم احتياجات السكان والاستعداد للإطلاق.',
+  'support.formLabel': 'التمويل والشراكات',
+  'contact.title': 'تواصل مع فريق SUME',
+  'contact.card1Title': 'البريد الإلكتروني',
+  'contact.card3Title': 'الموقع التجريبي',
+  'survey.title': 'ساعدنا في التحضير لإطلاق SUME في الجزائر',
+  'survey.text': 'أخبرنا عن تنقّلاتك اليومية والسعر الذي يناسبك والتجهيزات التي تحتاجها.',
+  'survey.priceLabel': 'كم يناسبك أن تدفع مقابل الرحلة؟',
+  'survey.mapTitle': 'أين تفضّل أن تكون محطات SUME؟',
+  'survey.mapText': 'اضغط على الخريطة لتحديد الأماكن التي ترغب في استئجار دراجة منها أو الوصول إليها في الجزائر العاصمة.',
+  'survey.mapHint': 'اختر الأماكن التي تقصدها عادةً.',
+  'survey.beta': 'أرغب في تجربة الخدمة قبل الإطلاق',
+  'survey.betaHint': 'جرّب SUME مبكرًا وشاركنا رأيك قبل الإطلاق.',
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   seedPrototypeData();
   window.SumeBackend?.initialize();
@@ -1510,6 +1615,7 @@ function renderSiteChrome() {
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 </button>
                 <div class="language-dropdown__panel" id="site-languages" data-language-panel inert>
+                  <button class="lang-button" type="button" data-lang-button="system" data-i18n="nav.systemLanguage">Device language</button>
                   <button class="lang-button" type="button" data-lang-button="en" lang="en">English</button>
                   <button class="lang-button" type="button" data-lang-button="fr" lang="fr">Français</button>
                   <button class="lang-button" type="button" data-lang-button="ar" lang="ar" dir="rtl">العربية</button>
@@ -1541,17 +1647,17 @@ function renderSiteChrome() {
               <a class="footer-contact-link" href="mailto:hello@sume-mobility.com">hello@sume-mobility.com</a>
               <a class="footer-contact-link" href="tel:+213555010203">+213 555 01 02 03</a>
             </div>
-            <div class="footer-socials">
-              <a class="social-bubble social-bubble--instagram" href="https://instagram.com/sume.mobility" target="_blank" rel="noreferrer" data-i18n-title="footer.instagram" title="Instagram" aria-label="Instagram">
+            <div class="footer-socials" role="group" aria-label="Social media" data-i18n-aria-label="footer.socials">
+              <a class="social-profile-link" href="https://instagram.com/sume.mobility" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
                 ${renderSocialIcon('instagram')}
               </a>
-              <a class="social-bubble social-bubble--tiktok" href="https://tiktok.com/@sume.mobility" target="_blank" rel="noreferrer" data-i18n-title="footer.tiktok" title="TikTok" aria-label="TikTok">
+              <a class="social-profile-link" href="https://tiktok.com/@sume.mobility" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
                 ${renderSocialIcon('tiktok')}
               </a>
-              <a class="social-bubble social-bubble--facebook" href="https://facebook.com/sumemobility" target="_blank" rel="noreferrer" data-i18n-title="footer.facebook" title="Facebook" aria-label="Facebook">
+              <a class="social-profile-link" href="https://facebook.com/sumemobility" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
                 ${renderSocialIcon('facebook')}
               </a>
-              <a class="social-bubble social-bubble--linkedin" href="https://linkedin.com/company/sume-mobility" target="_blank" rel="noreferrer" data-i18n-title="footer.linkedin" title="LinkedIn" aria-label="LinkedIn">
+              <a class="social-profile-link" href="https://linkedin.com/company/sume-mobility" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
                 ${renderSocialIcon('linkedin')}
               </a>
             </div>
@@ -1670,7 +1776,16 @@ function renderIntroOverlay() {
 
 function applySavedPreferences() {
   setTheme(readRaw(STORAGE_KEYS.theme) || 'dark', false);
-  setLanguage(readRaw(STORAGE_KEYS.language) || 'en', false);
+  setLanguage(readRaw(STORAGE_KEYS.language) || 'system', false);
+  window.addEventListener('languagechange', () => {
+    if (!['en', 'fr', 'ar'].includes(readRaw(STORAGE_KEYS.language))) setLanguage('system', false);
+  });
+}
+
+function getDeviceLanguage() {
+  return [...(navigator.languages || []), navigator.language]
+    .map((locale) => (locale || '').toLowerCase().split('-')[0])
+    .find((locale) => ['en', 'fr', 'ar'].includes(locale)) || 'en';
 }
 
 function bindControls() {
@@ -1717,13 +1832,21 @@ function bindControls() {
   }
 
   if (menuButton && menuPanel) {
-    menuButton.addEventListener('click', () => {
-      menuButton.setAttribute('aria-expanded', String(menuPanel.classList.toggle('is-open')));
-    });
+    const setMenu = (open) => {
+      menuPanel.classList.toggle('is-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    };
+    menuButton.addEventListener('click', () => setMenu(!menuPanel.classList.contains('is-open')));
     menuPanel.addEventListener('click', (event) => {
-      if (!event.target.closest('a[href]') || !menuPanel.classList.contains('is-open')) return;
-      menuPanel.classList.remove('is-open');
-      menuButton.setAttribute('aria-expanded', 'false');
+      if (event.target.closest('a[href]')) setMenu(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (!menuPanel.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menuPanel.classList.contains('is-open')) return;
+      setMenu(false);
+      menuButton.focus();
     });
   }
 }
@@ -2018,7 +2141,8 @@ function playThemeTransition() {
 
 function setLanguage(nextLanguage, persist) {
   const previousLanguage = currentLanguage;
-  currentLanguage = ['en', 'fr', 'ar'].includes(nextLanguage) ? nextLanguage : 'en';
+  const preference = ['en', 'fr', 'ar'].includes(nextLanguage) ? nextLanguage : 'system';
+  currentLanguage = preference === 'system' ? getDeviceLanguage() : preference;
 
   if (persist && previousLanguage !== currentLanguage) {
     playLanguageTransition();
@@ -2028,7 +2152,7 @@ function setLanguage(nextLanguage, persist) {
   document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
 
   document.querySelectorAll('[data-lang-button]').forEach((button) => {
-    const active = button.dataset.langButton === currentLanguage;
+    const active = button.dataset.langButton === preference;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
@@ -2036,7 +2160,7 @@ function setLanguage(nextLanguage, persist) {
   if (languageCode) languageCode.textContent = currentLanguage.toUpperCase();
 
   if (persist) {
-    writeRaw(STORAGE_KEYS.language, currentLanguage);
+    writeRaw(STORAGE_KEYS.language, preference);
   }
 
   refreshInterface();

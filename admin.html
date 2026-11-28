@@ -10,10 +10,10 @@
       content="Mock admin dashboard for SUME survey responses, support leads, community ideas, and rider preference insights."
     />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=footer-icons" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="backend.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=footer-icons" defer></script>
   </head>
   <body data-page="admin">
     <div class="page-root">
@@ -46,7 +46,7 @@
                   <span data-i18n="admin.passwordLabel">Password</span>
                   <input type="password" name="password" required autocomplete="current-password" />
                 </label>
-
+               
                 <div class="form-actions">
                   <button class="button button-accent" type="submit" data-i18n="admin.submit">Log in</button>
                 </div>
