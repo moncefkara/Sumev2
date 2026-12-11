@@ -1,20 +1,7 @@
 import { lstat, copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-export const publicFiles = [
-  '404.html', 'about.html', 'community.html', 'contact.html', 'index.html',
-  'membership.html', 'models.html', 'partnerships.html', 'support.html', 'survey.html',
-  'models-showcase.js', 'script.js', 'styles.css',
-  ...[
-    'algiers-stations-map.png', 'classico-bike.png', 'download-on-the-app-store.svg',
-    'electro-bike.png', 'get-it-on-google-play.png', 'glide-scooter.png', 'landing-hero-bike.png',
-    'landing-hero-day.png', 'landing-hero-night.png', 'landing-hero-sume-script.png',
-    'sume-app-icon-dark.png', 'sume-app-icon-light.png', 'sume-logo-official.png',
-    'sume-logo-source.png', 'sume-logo-transparent.png', 'sume-station-fusilles.jpg',
-    'sume-station-mai.jpg', 'sume-station-riad.jpg', 'sume-station-tafourah.jpg', 'sume-symbol-official.png',
-  ].map((asset) => `assets/${asset}`),
-];
-
+export const publicFiles = ['index.html', '404.html', 'maintenance.css', 'assets/sume-logo-transparent.png'];
 const allowed = new Set([...publicFiles, 'build-info.json']);
 const directories = new Set([...allowed].map(dirname).filter((path) => path !== '.'));
 await mkdir('dist', { recursive: true });
@@ -42,4 +29,4 @@ for (const entry of publicFiles) {
 }
 const candidate = process.env.VERCEL_GIT_COMMIT_SHA || '';
 const commit = /^[a-f0-9]{40}$/i.test(candidate) ? candidate : 'local';
-await writeFile('dist/build-info.json', JSON.stringify({ release: 'website-1.0-interim', commit }) + '\n');
+await writeFile('dist/build-info.json', JSON.stringify({ release: 'website-1.0-maintenance', commit }) + '\n');
