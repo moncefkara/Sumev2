@@ -1,9 +1,3 @@
-import React, { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
-import { motion } from "framer-motion";
-
-const h = React.createElement;
-
 const BIKE_MODEL_DATA = {
   classico: {
     id: "classico",
@@ -112,185 +106,88 @@ function modelFromHash() {
   return MODEL_IDS.includes(id) ? id : null;
 }
 
-function BikeModelShowcase() {
-  const [activeId, setActiveId] = useState(() => modelFromHash() ?? "classico");
-  const [language, setModelLanguage] = useState(() => document.documentElement.lang);
-  useEffect(() => {
-    function syncModel() {
-      const id = modelFromHash();
-      if (id) setActiveId(id);
+const root = document.getElementById("bike-model-showcase-root");
+if (root) {
+  root.innerHTML = `
+    <section class="spatial-model-page">
+      <div class="spatial-model-layout">
+        <div class="spatial-model-copy">
+          <p class="section-label" data-model-eyebrow></p>
+          <h1 data-model-name></h1>
+          <p class="spatial-model-category"></p>
+          <p class="spatial-model-description"></p>
+        </div>
+        <div class="spatial-product-wrap"><div class="spatial-bike-visual"><img draggable="false" alt=""></div></div>
+        <aside id="model-specs" class="spatial-specs" aria-labelledby="model-specs-title">
+          <h2 id="model-specs-title" class="spatial-specs-title"></h2>
+          <dl class="spatial-specs-list"></dl>
+        </aside>
+      </div>
+      <div class="spatial-switcher-wrap"><div class="spatial-switcher" role="group"></div></div>
+    </section>`;
+  const select = (selector) => root.querySelector(selector);
+  const page = select(".spatial-model-page");
+  const switcher = select(".spatial-switcher");
+  const photo = select(".spatial-bike-visual img");
+  const specs = select(".spatial-specs-list");
+  const buttons = new Map();
+  let activeId = modelFromHash() || MODEL_IDS[0];
+
+  function render() {
+    const lang = document.documentElement.lang;
+    const copy = MODEL_COPY[lang];
+    const model = localizeModel(BIKE_MODEL_DATA[activeId], copy);
+    page.style.setProperty("--model-accent", model.accent);
+    page.style.setProperty("--model-accent-soft", model.accentSoft);
+    select("[data-model-eyebrow]").textContent = copy?.eyebrow ?? "SUME model";
+    select("[data-model-name]").textContent = model.title;
+    select(".spatial-model-category").textContent = model.category;
+    select(".spatial-model-description").textContent = model.description;
+    select("#model-specs-title").textContent = copy?.specsTitle ?? "Model specs";
+    switcher.setAttribute("aria-label", { fr: "Choisir un modèle", ar: "اختر الطراز" }[lang] || "Choose a model");
+    photo.alt = model.imageAlt;
+    if (photo.getAttribute("src") !== model.image) {
+      photo.width = model.imageSize.width;
+      photo.height = model.imageSize.height;
+      photo.src = model.image;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        photo.getAnimations().forEach((animation) => animation.cancel());
+        photo.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 180 });
+      }
     }
-    window.addEventListener("hashchange", syncModel);
-    return () => window.removeEventListener("hashchange", syncModel);
-  }, []);
+    specs.replaceChildren(...model.specs.map(({ label, value }) => {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      const detail = document.createElement("dd");
+      row.className = "spatial-spec-row";
+      term.textContent = label;
+      detail.textContent = value;
+      row.append(term, detail);
+      return row;
+    }));
+    for (const [id, button] of buttons) {
+      button.classList.toggle("is-active", id === activeId);
+      button.setAttribute("aria-pressed", String(id === activeId));
+    }
+  }
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const syncLanguage = () => setModelLanguage(root.lang);
-    const observer = new MutationObserver(syncLanguage);
-    observer.observe(root, { attributes: true, attributeFilter: ["lang"] });
-    syncLanguage();
-    return () => observer.disconnect();
-  }, []);
-
-  const copy = MODEL_COPY[language];
-  const activeModel = localizeModel(BIKE_MODEL_DATA[activeId], copy);
-
-  return h(
-    "section",
-    {
-      className:
-        "spatial-model-page relative isolate overflow-hidden px-5 py-8 sm:px-8 lg:px-10",
-      style: {
-        "--model-accent": activeModel.accent,
-        "--model-accent-soft": activeModel.accentSoft,
-      },
-    },
-    h(
-      "div",
-      { className: "spatial-model-layout relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center" },
-      h(
-        motion.div,
-        {
-          className: "spatial-model-copy max-w-[27rem] self-center",
-          initial: { opacity: 0, x: -24 },
-          animate: { opacity: 1, x: 0 },
-          transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-        },
-        h("p", { className: "section-label" }, copy?.eyebrow ?? "SUME model"),
-        h(
-          motion.div,
-          {
-            key: activeModel.id,
-            initial: { opacity: 0, y: 18, filter: "blur(8px)" },
-            animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-            transition: { duration: 0.38, ease: [0.16, 1, 0.3, 1] },
-          },
-          h("h1", { className: "mt-4 text-5xl font-bold leading-none" }, activeModel.title),
-          h("p", { className: "mt-5 text-lg font-semibold" }, activeModel.category),
-          h("p", { className: "mt-5 text-base leading-7 text-[var(--text-soft)]" }, activeModel.description),
-        ),
-      ),
-      h(BikeVisual, { model: activeModel }),
-      h(BikeDetails, { model: activeModel, title: copy?.specsTitle ?? "Model specs" }),
-    ),
-    h(ModelSwitcher, { activeId, onChange: setActiveId }),
-  );
-}
-
-function BikeVisual({ model }) {
-  const [loadedImage, setLoadedImage] = useState(null);
-  const hasPhoto = loadedImage === model.image;
-
-  return h(
-    "div",
-    { className: "spatial-product-wrap relative flex min-h-[380px] items-center justify-center lg:min-h-[500px]" },
-    h(
-      motion.div,
-      {
-        key: model.id,
-        className: "spatial-bike-visual",
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        transition: { duration: 0.25 },
-      },
-      h("img", {
-        src: model.image,
-        alt: model.imageAlt,
-        ...model.imageSize,
-        draggable: "false",
-        hidden: !hasPhoto,
-        onLoad: () => setLoadedImage(model.image),
-      }),
-      !hasPhoto && h(BikeFallback, { model }),
-    ),
-  );
-}
-
-function BikeFallback({ model }) {
-  return h(
-    "svg",
-    {
-      className: "spatial-bike-fallback",
-      viewBox: "0 0 820 420",
-      role: "img",
-      "aria-label": model.imageAlt,
-    },
-    h("circle", { className: "spatial-bike-wheel", cx: "208", cy: "306", r: "84" }),
-    h("circle", { className: "spatial-bike-wheel", cx: "610", cy: "306", r: "84" }),
-    h("path", { className: "spatial-bike-frame", d: "M208 306 L356 174 L416 292 L610 306 L500 174 L356 174 L416 292 L208 306" }),
-    h("path", { className: "spatial-bike-detail", d: "M356 174 L336 112 M304 112 H380 M500 174 L536 104 M522 104 H626 M600 104 L642 82" }),
-    h("path", { className: "spatial-bike-frame spatial-bike-frame--accent", d: model.id === "glide" ? "M186 278 C300 220 452 220 628 282" : "M282 240 C368 198 474 204 565 255" }),
-    model.id === "electro"
-      ? h("rect", { className: "spatial-bike-battery", x: "394", y: "218", width: "116", height: "42", rx: "18" })
-      : null,
-    model.id === "classico"
-      ? h("path", { className: "spatial-bike-basket", d: "M632 150 H722 L700 216 H650 Z M650 172 H714 M644 194 H706" })
-      : null,
-    model.id === "glide"
-      ? h("path", { className: "spatial-bike-glide", d: "M154 358 C274 388 536 388 684 352" })
-      : null,
-  );
-}
-
-function BikeDetails({ model, title }) {
-  return h(
-    motion.aside,
-    {
-      id: "model-specs",
-      className: "spatial-specs self-center",
-      "aria-labelledby": "model-specs-title",
-      layout: true,
-      transition: { layout: { duration: 0.42, ease: [0.16, 1, 0.3, 1] } },
-    },
-    h("h2", { id: "model-specs-title", className: "spatial-specs-title" }, title),
-    h(
-      motion.dl,
-      {
-        key: model.id,
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        transition: { duration: 0.28 },
-        className: "spatial-specs-list",
-      },
-      model.specs.map(({ label, value }) =>
-        h("div", { className: "spatial-spec-row", key: label }, h("dt", null, label), h("dd", null, value)),
-      ),
-    ),
-  );
-}
-
-function ModelSwitcher({ activeId, onChange }) {
-  return h(
-    "div",
-    { className: "spatial-switcher-wrap relative z-20 mx-auto mt-8 flex w-full max-w-[560px] justify-center" },
-    h(
-      "div",
-      { className: "spatial-switcher flex w-full items-center justify-between gap-2 rounded-full p-2" },
-      MODEL_IDS.map((id) => {
-        const model = BIKE_MODEL_DATA[id];
-        const isActive = activeId === id;
-
-        return h(
-          motion.button,
-          {
-            key: id,
-            type: "button",
-            layout: true,
-            onClick: () => onChange(id),
-            className: `spatial-switcher-button ${isActive ? "is-active" : ""}`,
-            "aria-pressed": isActive,
-          },
-          isActive ? h(motion.span, { className: "spatial-switcher-active", layoutId: "activeModelTab" }) : null,
-          h("span", { className: "relative z-10" }, model.title),
-        );
-      }),
-    ),
-  );
-}
-
-const rootElement = document.getElementById("bike-model-showcase-root");
-
-if (rootElement) {
-  createRoot(rootElement).render(h(BikeModelShowcase));
+  for (const id of MODEL_IDS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "spatial-switcher-button";
+    button.textContent = BIKE_MODEL_DATA[id].title;
+    button.addEventListener("click", () => {
+      activeId = id;
+      history.replaceState(null, "", `#${id}`);
+      render();
+    });
+    buttons.set(id, button);
+    switcher.append(button);
+  }
+  window.addEventListener("hashchange", () => {
+    activeId = modelFromHash() || MODEL_IDS[0];
+    render();
+  });
+  new MutationObserver(render).observe(document.documentElement, { attributeFilter: ["lang"] });
+  render();
 }
