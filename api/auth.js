@@ -1,27 +1,23 @@
 import { handleAuth } from '../server/sume-auth.mjs';
 
-const previewOrigin = 'https://sume-git-codex-website-preview-sume6.vercel.app';
-const developmentProject = 'https://dpxrnonypoyzabzjiafx.supabase.co';
-const reviewActions = new Set(['session', 'login', 'logout', 'profile', 'save_profile']);
+const developmentProject = 'dpxrnonypoyzabzjiafx';
 
 export default {
   fetch(request) {
-    const url = new URL(request.url);
-    const previewEnabled = process.env.VERCEL_ENV === 'preview'
-      && process.env.VERCEL_GIT_COMMIT_REF === 'codex/website-preview'
-      && process.env.SUME_ENABLE_DEV_PREVIEW_AUTH === '1'
-      && process.env.SUME_APP_ORIGIN === previewOrigin
-      && url.origin === previewOrigin
-      && process.env.SUME_AUTH_PROJECT_URL === developmentProject;
-    if (previewEnabled && reviewActions.has(url.searchParams.get('action') || 'session')) {
-      return handleAuth(request, process.env);
-    }
-    if (process.env.VERCEL || url.hostname !== 'localhost') {
-      return Response.json({ error: 'preview_auth_disabled' }, {
-        status: 503,
-        headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' },
-      });
-    }
-    return handleAuth(request, process.env);
+    const env = process.env;
+    const ref = env.SUME_AUTH_PRODUCTION_PROJECT_REF;
+    const enabled = env.VERCEL === '1'
+      && env.VERCEL_ENV === 'production'
+      && env.SUME_AUTH_ENABLED === '1'
+      && env.SUME_LOCAL_AUTH_TEST !== '1'
+      && typeof ref === 'string'
+      && /^[a-z0-9]{20}$/.test(ref)
+      && ref !== developmentProject
+      && env.SUME_AUTH_PROJECT_URL === `https://${ref}.supabase.co`;
+    if (enabled) return handleAuth(request, env);
+    return Response.json({ error: 'unavailable' }, {
+      status: 503,
+      headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' },
+    });
   },
 };

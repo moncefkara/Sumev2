@@ -58,7 +58,6 @@ export async function accountRequest(action, body) {
 
 export function accountError(error) {
   return {
-    preview_auth_disabled: 'SUME sign-in is not configured on this preview. Use the local sume-dev site to test your account.',
     invalid_credentials: 'Incorrect email or password, or your email is not verified.',
     invalid_password: `Choose a different password that meets the requirements. ${passwordHint}`,
     current_password: 'Enter your correct current password.',
