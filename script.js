@@ -920,6 +920,7 @@ Object.assign(TRANSLATIONS.en, {
   'survey.flow.markCenter': 'Mark map center',
   'survey.flow.saving': 'Saving your response…',
   'survey.flow.saveError': 'Your response could not be saved. Your answers are still here. Please try again.',
+  'survey.flow.closed': 'The survey is not accepting responses right now.',
   'survey.flow.thanks': 'Thanks for shaping SUME.',
   'survey.validationRequired': 'Complete the required survey fields before submitting.',
   'home.compareTitle': 'Compare the SUME bike lineup.',
@@ -964,6 +965,7 @@ Object.assign(TRANSLATIONS.fr, {
   'survey.flow.markCenter': 'Marquer le centre de la carte',
   'survey.flow.saving': 'Enregistrement de votre réponse…',
   'survey.flow.saveError': 'Votre réponse n’a pas pu être enregistrée. Vos réponses sont toujours là. Réessayez.',
+  'survey.flow.closed': 'Le questionnaire n’accepte pas de réponses pour le moment.',
   'survey.flow.thanks': 'Merci d’aider à façonner SUME.',
   'survey.validationRequired': 'Completez les champs obligatoires du sondage avant l envoi.',
   'home.compareTitle': 'Comparez la gamme velo SUME.',
@@ -1008,6 +1010,7 @@ Object.assign(TRANSLATIONS.ar, {
   'survey.flow.markCenter': 'حدّد مركز الخريطة',
   'survey.flow.saving': 'جارٍ حفظ إجابتك…',
   'survey.flow.saveError': 'تعذّر حفظ إجابتك. إجاباتك ما زالت هنا. حاول مرة أخرى.',
+  'survey.flow.closed': 'الاستبيان لا يستقبل إجابات في الوقت الحالي.',
   'survey.flow.thanks': 'شكرًا لمساهمتك في بناء SUME.',
   'survey.validationRequired': 'أكمل الحقول المطلوبة في الاستبيان قبل الإرسال.',
   'home.compareTitle': 'قارن بين تشكيلة دراجات SUME.',
@@ -1467,10 +1470,87 @@ Object.assign(TRANSLATIONS.ar, {
   'survey.betaHint': 'جرّب SUME مبكرًا وشاركنا رأيك قبل الإطلاق.',
 });
 
+const accountCopy = {
+  'me.title': ['My SUME', 'Mon compte SUME', 'حسابي في SUME'],
+  'me.access': ['Account', 'Compte', 'الحساب'],
+  'me.skip': ['Skip to content', 'Aller au contenu', 'انتقل إلى المحتوى'],
+  'me.loading': ['Checking your session…', 'Vérification de votre session…', 'جارٍ التحقق من جلستك…'],
+  'me.signedOut': ['Log in to view your rider profile.', 'Connectez-vous pour consulter votre profil.', 'سجّل الدخول للاطّلاع على ملفك الشخصي.'],
+  'me.unavailable': ['Your account is unavailable right now.', 'Votre compte est temporairement indisponible.', 'حسابك غير متاح حاليًا.'],
+  'me.retry': ['Try again', 'Réessayer', 'أعد المحاولة'],
+  'me.sections': ['Account sections', 'Rubriques du compte', 'أقسام الحساب'],
+  'me.profile': ['My profile', 'Mon profil', 'ملفي الشخصي'],
+  'me.security': ['Account security', 'Sécurité du compte', 'أمان الحساب'],
+  'me.appearance': ['Appearance', 'Apparence', 'المظهر'],
+  'me.membership': ['Membership', 'Abonnement', 'الاشتراك'],
+  'me.privacy': ['Privacy', 'Confidentialité', 'الخصوصية'],
+  'me.help': ['Help and support', 'Aide et assistance', 'المساعدة والدعم'],
+  'me.name': ['Display name', 'Nom affiché', 'اسم العرض'],
+  'me.email': ['Verified email', 'Adresse e-mail vérifiée', 'البريد الإلكتروني المؤكّد'],
+  'me.noName': ['Not set', 'Non renseigné', 'لم يُحدَّد'],
+  'me.edit': ['Edit display name', 'Modifier le nom affiché', 'تعديل اسم العرض'],
+  'me.save': ['Save', 'Enregistrer', 'حفظ'],
+  'me.cancel': ['Cancel', 'Annuler', 'إلغاء'],
+  'me.password': ['Change password', 'Modifier le mot de passe', 'تغيير كلمة المرور'],
+  'me.language': ['Language on this device', 'Langue sur cet appareil', 'اللغة على هذا الجهاز'],
+  'me.theme': ['Theme on this device', 'Thème sur cet appareil', 'المظهر على هذا الجهاز'],
+  'me.system': ['System theme', 'Thème du système', 'مظهر النظام'],
+  'me.light': ['Light', 'Clair', 'فاتح'],
+  'me.dark': ['Dark', 'Sombre', 'داكن'],
+  'me.comingSoon': ['Coming soon. No membership or billing is active.', 'Bientôt disponible. Aucun abonnement ni paiement actif.', 'قريبًا. لا توجد اشتراكات أو مدفوعات نشطة.'],
+  'me.noMarketing': ['SUME does not collect marketing preferences here yet.', 'SUME ne recueille pas encore de préférences marketing ici.', 'لا تجمع SUME تفضيلات التسويق هنا حاليًا.'],
+  'me.cleanup': ['Clear old browser data', 'Effacer les anciennes données du navigateur', 'حذف بيانات المتصفح القديمة'],
+  'me.delete': ['Delete account', 'Supprimer le compte', 'حذف الحساب'],
+  'me.failed': ['Something went wrong. Try again.', 'Une erreur est survenue. Réessayez.', 'حدث خطأ. حاول مرة أخرى.'],
+  'me.saved': ['Display name saved.', 'Nom affiché enregistré.', 'تم حفظ اسم العرض.'],
+  'me.invalidName': ['Use a display name between 1 and 80 characters.', 'Saisissez un nom de 1 à 80 caractères.', 'اختر اسم عرض من حرف واحد إلى 80 حرفًا.'],
+  'prelaunch.intro': ['Short-term bicycle and electric scooter rentals, in development for Algiers.', 'Un service de location de vélos et de trottinettes électriques de courte durée, en préparation à Alger.', 'نعمل على تطوير خدمة لتأجير الدراجات الهوائية والسكوترات الكهربائية لفترات قصيرة في الجزائر العاصمة.'],
+  'prelaunch.appLink': ['App Preview', 'Aperçu de l’application', 'لمحة عن التطبيق'],
+  'prelaunch.app': ['The planned SUME app will handle finding and renting vehicles. It is not available to download yet.', 'La future application SUME permettra de trouver et de louer un véhicule. Elle n’est pas encore disponible au téléchargement.', 'سيساعدك تطبيق SUME على العثور على مركبة واستئجارها. التطبيق غير متاح للتنزيل بعد.'],
+  'prelaunch.community': ['Follow the project', 'Suivre le projet', 'تابع المشروع'],
+  'prelaunch.pilot': ['Proposed pilot', 'Projet pilote envisagé', 'مشروع تجريبي مقترح'],
+  'prelaunch.locations': ['Illustrative locations in Algiers. No SUME stations are operating yet.', 'Exemples de lieux à Alger. Aucune station SUME n’est encore en service.', 'أمثلة على مواقع في الجزائر العاصمة. لا توجد محطات SUME قيد التشغيل بعد.'],
+  'prelaunch.company': ['SUME is an Algerian micromobility startup developing short-term bicycle and electric scooter rentals. We are planning around everyday trips in Algiers first, with an ambition to serve more Algerian cities over time.', 'SUME est une jeune entreprise algérienne de micromobilité qui prépare un service de location de vélos et de trottinettes électriques de courte durée. Nous partons des trajets du quotidien à Alger, avec l’ambition de desservir d’autres villes algériennes à terme.', 'SUME شركة جزائرية ناشئة في مجال التنقّل الخفيف، تطوّر خدمة لتأجير الدراجات الهوائية والسكوترات الكهربائية لفترات قصيرة. نبدأ من احتياجات التنقّل اليومي في العاصمة، ونطمح إلى خدمة مدن جزائرية أخرى مع الوقت.'],
+  'prelaunch.solution': ['More options for short city trips.', 'Plus de choix pour les petits trajets en ville.', 'خيارات أكثر للمشاوير القصيرة في المدينة.'],
+  'prelaunch.solutionText': ['Short trips to class, work and errands do not always need a car. We are exploring a city bike, an electric bike and an electric scooter so people can choose the ride that suits their trip.', 'Aller en cours, au travail ou faire quelques courses ne nécessite pas toujours une voiture. Nous étudions trois options : un vélo de ville, un vélo électrique et une trottinette électrique.', 'لا تتطلّب كل رحلة إلى الجامعة أو العمل أو لقضاء الحاجات سيارة. ندرس ثلاثة خيارات: دراجة مدينة ودراجة كهربائية وسكوتر كهربائي.'],
+  'prelaunch.faq': ['Frequently asked questions', 'Questions fréquentes', 'الأسئلة الشائعة'],
+  'prelaunch.partnerships': ['Partnerships', 'Partenariats', 'الشراكات'],
+  'prelaunch.contactNote': ['SUME is in prelaunch. The website is not accepting support, press, or partnership messages yet.', 'SUME est en préparation. Le site ne reçoit pas encore de demandes d’assistance, de presse ou de partenariat.', 'SUME في مرحلة ما قبل الإطلاق. لا يستقبل الموقع بعد طلبات الدعم أو الرسائل الصحفية أو طلبات الشراكة.'],
+  'prelaunch.supportNote': ['SUME is not accepting donations, payments, or financial pledges. Learn about the project and the partnerships we are exploring.', 'SUME n’accepte ni dons, ni paiements, ni promesses de financement. Découvrez le projet et les pistes de partenariat que nous explorons.', 'لا تقبل SUME تبرّعات أو مدفوعات أو تعهّدات مالية. تعرّف على المشروع وفرص التعاون التي ندرسها.'],
+  'prelaunch.communityNote': ['SUME is developing a short-trip rental service for Algiers. Research and public submissions are not open yet.', 'SUME prépare un service de location pour les courts trajets à Alger. Le sondage et les contributions du public ne sont pas encore ouverts.', 'تطوّر SUME خدمة تأجير للتنقّلات القصيرة في الجزائر العاصمة. الاستبيان والمساهمات العامة غير متاحة بعد.'],
+  'prelaunch.isOpen': ['Can I book a ride?', 'Puis-je réserver un trajet ?', 'هل يمكنني حجز رحلة؟'],
+  'prelaunch.notOpen': ['No. SUME is still developing the service. Rides and reservations are not available on this website.', 'Non. Le service est encore en préparation. Ce site ne propose ni trajet ni réservation.', 'لا. ما زالت الخدمة قيد التطوير. الرحلات والحجوزات غير متاحة على هذا الموقع.'],
+  'prelaunch.where': ['Where is SUME starting?', 'Où SUME prévoit-elle de démarrer ?', 'أين ستبدأ SUME؟'],
+  'prelaunch.algiers': ['Algiers is our proposed starting point. Station locations and launch dates have not been announced.', 'Alger est notre point de départ envisagé. Les emplacements des stations et les dates de lancement n’ont pas été annoncés.', 'الجزائر العاصمة هي نقطة البداية المقترحة. لم نعلن مواقع المحطات أو مواعيد الإطلاق بعد.'],
+  'prelaunch.helpQuestion': ['Can I submit feedback now?', 'Puis-je donner mon avis dès maintenant ?', 'هل يمكنني إرسال ملاحظاتي الآن؟'],
+  'prelaunch.noFeedback': ['Not yet. We intend to open research and feedback when we can collect and handle submissions securely.', 'Pas encore. Nous ouvrirons le sondage et les contributions lorsque nous pourrons les recueillir et les traiter de façon sécurisée.', 'ليس بعد. نعتزم فتح الاستبيان واستقبال الملاحظات عندما يصبح جمع المساهمات ومعالجتها آمنًا.'],
+  'prelaunch.partnersNote': ['We are exploring what a future Algiers pilot could look like with universities, municipalities, businesses, and community organizations.', 'Nous étudions les possibilités d’un futur pilote à Alger avec les universités, les communes, les entreprises et les associations.', 'ندرس إمكانات مشروع تجريبي في الجزائر العاصمة مع الجامعات والبلديات والشركات والجمعيات.'],
+  'prelaunch.partnerScope': ['Areas for collaboration', 'Pistes de collaboration', 'مجالات التعاون'],
+  'prelaunch.campus': ['Campus and workplace access', 'Accès aux campus et lieux de travail', 'الوصول إلى الجامعات وأماكن العمل'],
+  'prelaunch.campusText': ['Explore how shared rides could connect campuses, workplaces and nearby transit.', 'Étudier comment les véhicules partagés pourraient relier les campus, les lieux de travail et les transports à proximité.', 'دراسة كيف يمكن للتنقّل المشترك أن يربط الجامعات وأماكن العمل بوسائل النقل القريبة.'],
+  'prelaunch.cities': ['Cities and public space', 'Villes et espace public', 'المدن والفضاء العام'],
+  'prelaunch.citiesText': ['Explore where a future pilot might fit and how to plan for safe, accessible parking.', 'Repérer les lieux adaptés à un futur pilote et prévoir un stationnement sûr et accessible.', 'دراسة المواقع المناسبة لمشروع تجريبي والتخطيط لمواقف آمنة يسهل الوصول إليها.'],
+  'prelaunch.partnersClosed': ['Applications are not open. No partnerships or pilot locations are announced here.', 'Les candidatures ne sont pas ouvertes. Aucun partenariat ni site pilote n’est annoncé ici.', 'باب التقديم غير مفتوح. لم نعلن شراكات أو مواقع تجريبية هنا.'],
+  'prelaunch.memberNote': ['SUME is exploring membership for people who make regular short trips. Plans, prices and benefits have not been announced.', 'SUME étudie des abonnements pour les trajets courts et réguliers. Les formules, tarifs et avantages n’ont pas été annoncés.', 'تدرس SUME اشتراكات لمن يتنقّلون بانتظام لمسافات قصيرة. لم نعلن الباقات أو الأسعار أو المزايا بعد.'],
+  'prelaunch.memberStatus': ['Coming soon', 'Bientôt disponible', 'قريبًا'],
+  'prelaunch.memberTerms': ['Plan intervals, included rides, cancellation and billing terms will be published before any plan becomes available.', 'La durée des abonnements, les trajets inclus et les conditions de résiliation et de facturation seront publiés avant toute mise en service.', 'سننشر مدد الاشتراك والرحلات المشمولة وشروط الإلغاء والفوترة قبل إتاحة أي باقة.'],
+  'prelaunch.footer': ['SUME is an Algerian micromobility startup preparing a short-trip rental service.', 'SUME est une jeune entreprise algérienne de micromobilité qui prépare un service de location pour les courts trajets.', 'SUME شركة جزائرية ناشئة في مجال التنقّل الخفيف، تُحضّر خدمة تأجير للمشاوير القصيرة.'],
+};
+['en', 'fr', 'ar'].forEach((language, index) => {
+  for (const [key, values] of Object.entries(accountCopy)) TRANSLATIONS[language][key] = values[index];
+});
+
+document.addEventListener('sume:account-copy', ({ detail }) => {
+  const { node, key } = detail;
+  node.dataset.i18n = key;
+  node.textContent = translate(key);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
-  seedPrototypeData();
-  window.SumeBackend?.initialize();
   renderSiteChrome();
+  void import('./account-nav.js').catch(() => {
+    document.querySelectorAll('[data-session-link]').forEach((link) => { link.hidden = false; });
+  });
   applySavedPreferences();
   bindControls();
   bindBikeComparison();
@@ -1482,9 +1562,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   bindAdminHotspotMap();
   bindSurveyForm();
-  bindCommunityForm();
-  bindSupportForm();
-  bindContactForm();
   bindAdminControls();
   bindOwnerAccessManager();
   refreshInterface();
@@ -1604,8 +1681,8 @@ function renderSiteChrome() {
             ${renderNavLink('survey.html', 'survey', 'nav.survey', 'Survey', page)}
             ${renderNavLink('community.html', 'community', 'nav.community', 'Community', page)}
             ${renderNavLink('about.html', 'about', 'nav.about', 'About', page)}
-            <a class="nav-link nav-link--landing nav-mobile-action" href="${appHref}" data-i18n="nav.downloadApp">Download App</a>
-            <a class="nav-link nav-link--landing nav-mobile-action" href="account.html" data-i18n="nav.riderAccount">Sign Up</a>
+            <a class="nav-link nav-link--landing nav-mobile-action" href="${appHref}" data-i18n="prelaunch.appLink">App Preview</a>
+            <a class="nav-link nav-link--landing nav-mobile-action" href="account.html" data-session-link data-i18n="me.access" hidden>Account</a>
           </nav>
           <div class="nav-right nav-right--landing">
             <div class="control-strip control-strip--simple">
@@ -1628,8 +1705,24 @@ function renderSiteChrome() {
                 </svg>
               </button>
             </div>
-            <a class="button button-accent support-button" href="${appHref}" data-i18n="nav.downloadApp">Download App</a>
-            <a class="button button-secondary nav-account-button" href="account.html" data-i18n="nav.riderAccount">Sign Up</a>
+            <a class="button button-accent support-button" href="${appHref}" data-i18n="prelaunch.appLink">App Preview</a>
+            <a class="button button-secondary nav-account-button" href="account.html" data-session-link data-i18n="me.access" hidden>Account</a>
+            <div class="account-disclosure" data-account-disclosure>
+              <span class="account-disclosure__slot" data-session-loading aria-hidden="true"></span>
+              <button class="button button-secondary account-disclosure__trigger" type="button" data-account-trigger aria-expanded="false" aria-controls="site-account" data-i18n-aria-label="me.title" aria-label="My SUME" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg>
+              </button>
+              <div class="account-disclosure__panel" id="site-account" data-account-panel hidden>
+                <a href="me.html#profile" data-rider-link data-i18n="me.profile">My profile</a>
+                <a href="account.html#account-session" data-i18n="me.security">Account security</a>
+                <a href="me.html#language" data-rider-link data-i18n="nav.language">Language</a>
+                <a href="me.html#appearance" data-rider-link data-i18n="me.appearance">Appearance</a>
+                <a href="me.html#membership" data-rider-link data-i18n="me.membership">Membership</a>
+                <a href="contact.html" data-i18n="me.help">Help and support</a>
+                <button type="button" data-nav-logout data-i18n="account.logout">Log Out</button>
+                <p role="status" class="account-disclosure__error" data-nav-error hidden data-i18n="me.failed">Something went wrong. Try again.</p>
+              </div>
+            </div>
           </div>
         </div>
       </header>
@@ -1642,25 +1735,7 @@ function renderSiteChrome() {
         <div class="site-footer-shell landing-footer-shell footer-contact-shell reveal">
           <div class="landing-footer-brand">
             <div class="footer-logo footer-logo--landing">${renderWordmark()}</div>
-            <p data-i18n="landing.footerText">SUME, Algiers' soft mobility network. Moving together toward a greener, more connected city.</p>
-            <div class="footer-contact-points">
-              <a class="footer-contact-link" href="mailto:hello@sume-mobility.com">hello@sume-mobility.com</a>
-              <a class="footer-contact-link" href="tel:+213555010203">+213 555 01 02 03</a>
-            </div>
-            <div class="footer-socials" role="group" aria-label="Social media" data-i18n-aria-label="footer.socials">
-              <a class="social-profile-link" href="https://instagram.com/sume.mobility" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-                ${renderSocialIcon('instagram')}
-              </a>
-              <a class="social-profile-link" href="https://tiktok.com/@sume.mobility" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
-                ${renderSocialIcon('tiktok')}
-              </a>
-              <a class="social-profile-link" href="https://facebook.com/sumemobility" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-                ${renderSocialIcon('facebook')}
-              </a>
-              <a class="social-profile-link" href="https://linkedin.com/company/sume-mobility" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                ${renderSocialIcon('linkedin')}
-              </a>
-            </div>
+            <p data-i18n="prelaunch.footer">SUME is an Algerian micromobility startup preparing a short-trip rental service.</p>
           </div>
           <div class="landing-footer-links">
             <div>
@@ -1670,14 +1745,14 @@ function renderSiteChrome() {
               <a href="survey.html" data-i18n="nav.survey">Survey</a>
               <a href="about.html" data-i18n="nav.about">About</a>
               <a href="community.html" data-i18n="nav.community">Community</a>
+              <a href="partnerships.html" data-i18n="prelaunch.partnerships">Partnerships</a>
+              <a href="membership.html" data-i18n="me.membership">Membership</a>
             </div>
             <div>
               <h3 data-i18n="landing.footerResources">Resources</h3>
-              <a href="support.html" data-i18n="landing.footerFaq">FAQ</a>
-              <a href="support.html" data-i18n="landing.footerSafety">Safety</a>
+              <a href="community.html#faq" data-i18n="landing.footerFaq">FAQ</a>
+              <a href="support.html" data-i18n="support.badge">Support SUME</a>
               <a href="contact.html" data-i18n="nav.contact">Contact</a>
-              <a href="contact.html" data-i18n="landing.footerPrivacy">Privacy</a>
-              <a href="contact.html" data-i18n="landing.footerTerms">Terms of use</a>
             </div>
           </div>
           <div class="landing-footer-meta">
@@ -1779,6 +1854,13 @@ function applySavedPreferences() {
   setLanguage(readRaw(STORAGE_KEYS.language) || 'system', false);
   window.addEventListener('languagechange', () => {
     if (!['en', 'fr', 'ar'].includes(readRaw(STORAGE_KEYS.language))) setLanguage('system', false);
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (readRaw(STORAGE_KEYS.theme) === 'system') setTheme('system', false);
+  });
+  document.addEventListener('sume:preferences', ({ detail }) => {
+    if (['en', 'fr', 'ar', 'system'].includes(detail?.language)) setLanguage(detail.language, true);
+    if (['light', 'dark', 'system'].includes(detail?.theme)) setTheme(detail.theme, true);
   });
 }
 
@@ -2111,7 +2193,8 @@ function syncBikeComparison(comparison) {
 }
 
 function setTheme(nextTheme, persist) {
-  const theme = nextTheme === 'light' ? 'light' : 'dark';
+  const preference = ['light', 'system'].includes(nextTheme) ? nextTheme : 'dark';
+  const theme = preference === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
   const previousTheme = document.documentElement.dataset.theme;
 
   if (persist && previousTheme && previousTheme !== theme) {
@@ -2119,6 +2202,7 @@ function setTheme(nextTheme, persist) {
   }
 
   document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.themePreference = preference;
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
@@ -2126,7 +2210,7 @@ function setTheme(nextTheme, persist) {
   }
 
   if (persist) {
-    writeRaw(STORAGE_KEYS.theme, theme);
+    writeRaw(STORAGE_KEYS.theme, preference);
   }
 }
 
@@ -2150,6 +2234,7 @@ function setLanguage(nextLanguage, persist) {
 
   document.documentElement.lang = currentLanguage;
   document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dataset.languagePreference = preference;
 
   document.querySelectorAll('[data-lang-button]').forEach((button) => {
     const active = button.dataset.langButton === preference;
@@ -3136,6 +3221,14 @@ function bindSurveyForm() {
   progress.hidden = false;
   meter.max = steps.length;
   showStep(0, false);
+
+  if (window.SumeBackend?.isSurveyIntakeOpen?.() !== true) {
+    steps[0].inert = true;
+    next.disabled = true;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    setStatusMessage('survey-status', 'survey.flow.closed');
+    return;
+  }
 
   back.addEventListener('click', () => showStep(activeStep - 1));
   mapStep.addEventListener('click', () => {

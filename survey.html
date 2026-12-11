@@ -11,7 +11,6 @@
     />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="styles.css?v=footer-icons" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="backend.js" defer></script>
     <script src="script.js?v=footer-icons" defer></script>
   </head>
@@ -23,10 +22,12 @@
         <header class="survey-intro">
           <p class="section-label" data-i18n="survey.badge">Rider survey</p>
           <h1 data-i18n="survey.title">Help shape SUME for the Algerian market.</h1>
-          <p data-i18n="survey.text">We are collecting real rider needs on price, equipment, habits, and how SUME could fit daily life.</p>
+          <p data-i18n="survey.flow.closed">The survey is not accepting responses right now.</p>
+          <a class="button button-secondary" href="community.html" data-i18n="prelaunch.community">Follow the project</a>
         </header>
 
-        <form id="survey-form" class="survey-flow">
+        <template id="survey-draft">
+        <form id="survey-form" class="survey-flow" method="post">
           <div class="survey-progress" data-survey-progress hidden>
             <div class="survey-progress__meta">
               <p><span data-i18n="survey.flow.question">Question</span> <bdi data-survey-count></bdi></p>
@@ -335,6 +336,7 @@
           </div>
           <a class="button button-secondary" href="index.html" data-i18n="nav.home">Home</a>
         </section>
+        </template>
       </main>
 
       <div data-site-footer></div>

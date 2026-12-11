@@ -1,96 +1,166 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const backend = window.SumeBackend;
-  const access = document.getElementById('account-access');
-  const session = document.getElementById('account-session');
-  const emailDisplay = document.getElementById('account-email');
-  const message = document.getElementById('account-message');
-  const modes = [...access.querySelectorAll('[data-account-mode]')];
-  const forms = {
-    register: document.getElementById('account-register'),
-    login: document.getElementById('account-login'),
-  };
-  let busy = false;
+import { accountRequest, accountError, getAccountSession } from './account-api.js';
+import { purgeLegacySumeStorage } from './dev/legacy-storage-cleanup.mjs';
+import { passwordHint, passwordValid } from './password-policy.js';
 
-  function setMessage(key) {
-    message.hidden = !key;
-    if (key) {
-      message.dataset.i18n = key;
-      message.textContent = translate(key);
-    } else {
-      delete message.dataset.i18n;
-      message.textContent = '';
-    }
+const byId = (id) => document.getElementById(id);
+const sections = {
+  signed_out: byId('account-access'),
+  active: byId('account-session'),
+  mfa: byId('account-mfa'),
+};
+const notice = byId('account-notice');
+const message = byId('account-message');
+const forms = {
+  register: byId('account-register'),
+  login: byId('account-login'),
+  recover: byId('account-recover'),
+  staff_mfa: sections.mfa.querySelector('form'),
+  change_password: byId('account-change-password').querySelector('form'),
+  delete_account: byId('account-delete').querySelector('form'),
+};
+const modes = [...sections.signed_out.querySelectorAll('[data-account-mode]')];
+const staff = byId('account-staff');
+const reauth = byId('account-password-reauth');
+let ready = false;
+let busy = false;
+
+function say(text = '') {
+  message.hidden = !text;
+  message.textContent = text;
+}
+
+function render({ stage, email, role }) {
+  for (const [key, section] of Object.entries(sections)) section.hidden = stage !== key;
+  byId('account-email').textContent = email || '';
+  staff.hidden = !['owner', 'admin'].includes(role);
+  byId('account-profile-link').hidden = role !== 'rider';
+  if (stage === 'active' && ['#account-change-password', '#account-delete'].includes(location.hash)) {
+    const section = document.querySelector(location.hash);
+    section.open = true;
+    section.scrollIntoView();
   }
+  if (stage === 'recovery') location.replace('account-link.html');
+}
 
-  function renderSession() {
-    const email = backend.getRiderSession();
-    access.hidden = Boolean(email);
-    session.hidden = !email;
-    emailDisplay.textContent = email || '';
+function available() {
+  for (const form of Object.values(forms)) form.querySelector('[type=submit]').disabled = busy || !ready;
+}
+
+async function run(operation) {
+  if (!ready || busy) return;
+  busy = true;
+  available();
+  say();
+  try {
+    await operation();
+  } catch (error) {
+    if (error.message === 'reauth_needed') reauth.hidden = false;
+    say(accountError(error));
+  } finally {
+    busy = false;
+    available();
   }
+}
 
-  for (const button of modes) {
-    button.addEventListener('click', () => {
-      if (busy) return;
-      const mode = button.dataset.accountMode;
-      for (const item of modes) {
-        const active = item === button;
-        item.setAttribute('aria-pressed', String(active));
-        item.classList.toggle('button-accent', active);
-        item.classList.toggle('button-secondary', !active);
-      }
-      for (const [id, form] of Object.entries(forms)) {
-        form.hidden = id !== mode;
-        form.elements.password.value = '';
-      }
-      setMessage();
-    });
-  }
-
+function showMode(selected) {
   for (const [mode, form] of Object.entries(forms)) {
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (busy) return;
-      const fields = new FormData(form);
-      const email = String(fields.get('email')).trim().toLowerCase();
-      const password = String(fields.get('password'));
-      const submit = form.querySelector('[type="submit"]');
-      busy = submit.disabled = true;
-      setMessage();
+    if (!['register', 'login', 'recover'].includes(mode)) continue;
+    form.hidden = mode !== selected;
+    if (form.elements.password) form.elements.password.value = '';
+  }
+  for (const button of modes) {
+    const active = button.dataset.accountMode === selected;
+    button.setAttribute('aria-pressed', String(active));
+    button.classList.toggle('button-accent', active);
+    button.classList.toggle('button-secondary', !active);
+  }
+  say();
+}
 
-      try {
-        if (mode === 'login') {
-          if (backend.authenticateAdmin(email, password)) {
-            backend.setAdminSession(true);
-            window.location.assign('admin.html');
-            return;
-          }
-          if (!(await backend.authenticateRider(email, password))) {
-            setMessage('account.invalid');
-            return;
-          }
-        } else if (!(await backend.registerRider(email, password))) {
-          setMessage('account.unavailable');
+for (const button of modes) button.addEventListener('click', () => { if (!busy) showMode(button.dataset.accountMode); });
+byId('account-recover-toggle').addEventListener('click', () => { if (!busy) showMode('recover'); });
+
+for (const [action, form] of Object.entries(forms)) {
+  if (['register', 'change_password'].includes(action)) {
+    form.elements.password.addEventListener('input', () => form.elements.password.setCustomValidity(''));
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!ready || busy) return;
+    const values = Object.fromEntries(new FormData(form));
+    if (['register', 'change_password'].includes(action) && !passwordValid(values.password)) {
+      form.elements.password.setCustomValidity(passwordHint);
+      form.elements.password.reportValidity();
+      return;
+    }
+    if (action === 'change_password') {
+      if (!values.nonce) delete values.nonce;
+      form.elements.current_password.value = '';
+    }
+    if (action === 'delete_account') {
+      if (!confirm('Permanently delete your SUME account? This cannot be undone.')) return;
+      values.confirm = values.confirm === 'on';
+    }
+    if (form.elements.password) form.elements.password.value = '';
+    void run(async () => {
+      const result = await accountRequest(action, values);
+      form.reset();
+      if (result.accepted) {
+        say(action === 'recover' ? 'If the account can be recovered, you will receive an email.'
+          : 'Check your email for the verification link.');
+      } else {
+        if (result.deleted) byId('account-delete').open = false;
+        if (result.changed) {
+          byId('account-change-password').open = false;
+          reauth.hidden = true;
+        }
+        const current = await getAccountSession();
+        if (['login', 'staff_mfa'].includes(action)
+            && ['/staff-access.html#admin', '/staff-access.html#owner'].includes(current.destination)) {
+          location.assign(current.destination);
           return;
         }
-
-        backend.setRiderSession(email);
-        form.reset();
-        renderSession();
-        document.getElementById('account-logout').focus();
-      } catch {
-        setMessage('account.storageError');
-      } finally {
-        busy = submit.disabled = false;
+        render(current);
+        if (result.deleted) say('Your account was deleted.');
+        if (result.changed) {
+          showMode('login');
+          say('Password changed. Sign in with your new password.');
+        }
       }
     });
-  }
-
-  document.getElementById('account-logout').addEventListener('click', () => {
-    backend.setRiderSession(null);
-    renderSession();
-    modes.find((button) => button.getAttribute('aria-pressed') === 'true')?.focus();
   });
+}
 
-  renderSession();
+for (const hint of document.querySelectorAll('[data-password-hint]')) hint.textContent = passwordHint;
+byId('account-send-reauth').addEventListener('click', () => void run(async () => {
+  await accountRequest('password_reauthenticate', {});
+  say('Check your email for a verification code.');
+  forms.change_password.elements.nonce.focus();
+}));
+
+for (const id of ['account-logout', 'account-mfa-cancel']) {
+  byId(id).addEventListener('click', () => void run(async () => render(await accountRequest('logout', {}))));
+}
+staff.addEventListener('click', () => void run(async () => {
+  const current = await getAccountSession();
+  if (['/staff-access.html#admin', '/staff-access.html#owner'].includes(current.destination)) {
+    location.assign(current.destination);
+  } else render(current);
+}));
+
+byId('account-cleanup').addEventListener('click', () => {
+  if (!confirm('Remove old SUME credentials, surveys, suggestions, and contact data from this browser? Theme and language will be kept.')) return;
+  const result = purgeLegacySumeStorage({ includePrototypeData: true });
+  say(result.ok ? 'Legacy browser data was cleared.' : 'Some browser storage could not be cleared.');
 });
+
+const requestedMode = new URLSearchParams(location.search).get('mode');
+if (['login', 'recover'].includes(requestedMode)) showMode(requestedMode);
+
+try {
+  render(await getAccountSession());
+  ready = true;
+  available();
+} catch (error) {
+  notice.textContent = accountError(error);
+}

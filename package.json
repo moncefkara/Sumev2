@@ -1,0 +1,7 @@
+{
+  "name": "sumev2",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": { "test": "node --test dev/*.test.mjs" }
+}

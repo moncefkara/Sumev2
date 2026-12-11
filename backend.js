@@ -1,33 +1,12 @@
 (function bootstrapSumeBackend() {
   const BACKEND_STORAGE_KEYS = {
     surveys: 'sume_surveys',
-    adminAccounts: 'sume_admin_accounts',
-    adminSession: 'sume_admin_session_v2',
-    riderAccounts: 'sume_rider_accounts',
-    riderSession: 'sume_rider_session',
   };
 
   const HOTSPOT_RADIUS_KM = 0.5;
 
   function initialize() {
-    removeLegacyAdmin();
-    ensureBoolean(BACKEND_STORAGE_KEYS.adminSession, false);
     migrateSurveyResponses();
-  }
-
-  function submitSurvey(data) {
-    const response = normalizeSurveyResponse(data);
-    const validation = validateSurveyResponse(response);
-    if (!validation.ok) {
-      return validation;
-    }
-
-    const responses = getStoredResponses();
-    responses.push(response);
-    if (!writeJson(BACKEND_STORAGE_KEYS.surveys, responses)) {
-      return { ok: false, code: 'survey_storage_failed' };
-    }
-    return { ok: true, response };
   }
 
   function getAllResponses() {
@@ -70,128 +49,6 @@
     }
 
     return clusters;
-  }
-
-  function getAdminCredentials() {
-    return readJson(BACKEND_STORAGE_KEYS.adminAccounts, []).filter(({ id }) => id !== 'admin-default-1').map((account) => ({
-      id: account.id,
-      email: account.email,
-      password: account.password,
-      createdAt: account.createdAt,
-    }));
-  }
-
-  function addAdminCredential(data) {
-    const email = String(data?.email || '').trim().toLowerCase();
-    const password = String(data?.password || '').trim();
-
-    if (!email || !password) {
-      return { ok: false, code: 'missing_fields' };
-    }
-
-    const credentials = getAdminCredentials();
-    if (credentials.some((item) => item.email === email)) {
-      return { ok: false, code: 'duplicate_email' };
-    }
-
-    const credential = {
-      id: `admin-${Date.now()}`,
-      email,
-      password,
-      createdAt: new Date().toISOString(),
-    };
-
-    credentials.push(credential);
-    writeJson(BACKEND_STORAGE_KEYS.adminAccounts, credentials);
-    return { ok: true, credential };
-  }
-
-  function authenticateAdmin(email, password) {
-    const normalizedEmail = String(email || '').trim().toLowerCase();
-    const normalizedPassword = String(password || '').trim();
-    if (!normalizedEmail || !normalizedPassword) return false;
-    return getAdminCredentials().some(
-      (credential) => credential.email === normalizedEmail && credential.password === normalizedPassword
-    );
-  }
-
-  async function riderVerifier(password, salt) {
-    const key = await crypto.subtle.importKey(
-      'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']
-    );
-    const bits = await crypto.subtle.deriveBits(
-      { name: 'PBKDF2', hash: 'SHA-256', iterations: 600000, salt }, key, 256
-    );
-    return Array.from(new Uint8Array(bits)).join(',');
-  }
-
-  async function registerRider(email, password) {
-    if (!email || password.length < 12 || password.length > 128) return false;
-    if (getAdminCredentials().some((account) => account.email === email)) {
-      return false;
-    }
-
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const verifier = await riderVerifier(password, salt);
-    const accounts = readJson(BACKEND_STORAGE_KEYS.riderAccounts, []);
-    if (accounts.some((account) => account.email === email)) return false;
-
-    if (!writeJson(BACKEND_STORAGE_KEYS.riderAccounts, [...accounts, { email, salt: Array.from(salt), verifier }])) {
-      throw new Error('Rider account storage is unavailable.');
-    }
-    return true;
-  }
-
-  async function authenticateRider(email, password) {
-    const account = readJson(BACKEND_STORAGE_KEYS.riderAccounts, []).find((item) => item.email === email);
-    return Boolean(account && (await riderVerifier(password, Uint8Array.from(account.salt))) === account.verifier);
-  }
-
-  function getRiderSession() {
-    try {
-      return sessionStorage.getItem(BACKEND_STORAGE_KEYS.riderSession);
-    } catch {
-      return null;
-    }
-  }
-
-  function setRiderSession(email) {
-    if (email) {
-      sessionStorage.setItem(BACKEND_STORAGE_KEYS.riderSession, email);
-    } else {
-      sessionStorage.removeItem(BACKEND_STORAGE_KEYS.riderSession);
-    }
-  }
-
-  function isAdminSessionActive() {
-    return readJson(BACKEND_STORAGE_KEYS.adminSession, false) === true;
-  }
-
-  function isOwnerSessionActive() {
-    // Owner access stays disabled until there is server-side authentication.
-    return false;
-  }
-
-  function setAdminSession(isActive) {
-    writeJson(BACKEND_STORAGE_KEYS.adminSession, isActive === true);
-  }
-
-  function clearSession(role) {
-    if (role !== 'owner') setAdminSession(false);
-  }
-
-  function removeLegacyAdmin() {
-    const accounts = readJson(BACKEND_STORAGE_KEYS.adminAccounts, []);
-    if (Array.isArray(accounts) && accounts.some(({ id }) => id === 'admin-default-1')) {
-      writeJson(BACKEND_STORAGE_KEYS.adminAccounts, accounts.filter(({ id }) => id !== 'admin-default-1'));
-    }
-  }
-
-  function ensureBoolean(key, fallback) {
-    if (typeof readJson(key, null) === 'boolean') {
-      return;
-    }
-    writeJson(key, fallback);
   }
 
   function migrateSurveyResponses() {
@@ -255,36 +112,6 @@
       receiveUpdates: answers.receiveUpdates,
       suggestion: answers.suggestion,
     };
-  }
-
-  function validateSurveyResponse(response) {
-    const requiredKeys = [
-      response.category,
-      response.ageRange,
-      response.bikeUsage,
-      response.ridePrice,
-      response.bikePreference,
-      response.purpose,
-      response.replaceTransport,
-    ];
-
-    if (requiredKeys.some((value) => !value)) {
-      return {
-        ok: false,
-        code: 'missing_required_fields',
-        message: 'Complete the required survey fields before submitting.',
-      };
-    }
-
-    if (!response.selectedLocations.length) {
-      return {
-        ok: false,
-        code: 'missing_map_points',
-        message: 'Select at least one map location before submitting.',
-      };
-    }
-
-    return { ok: true };
   }
 
   function normalizeEquipment(items) {
@@ -452,21 +279,19 @@
 
   window.SumeBackend = {
     initialize,
-    submitSurvey,
+    isSurveyIntakeOpen: () => false,
+    submitSurvey: () => ({ ok: false, code: 'survey_closed' }),
     getAllResponses,
     getTopLocations,
     getLocationClusters,
     getStats,
-    getAdminCredentials,
-    addAdminCredential,
-    authenticateAdmin,
-    registerRider,
-    authenticateRider,
-    getRiderSession,
-    setRiderSession,
-    isAdminSessionActive,
-    isOwnerSessionActive,
-    setAdminSession,
-    clearSession,
+    // Keep the prototype dashboards closed until their Auth/MFA and RLS cutover.
+    getAdminCredentials: () => [],
+    addAdminCredential: () => ({ ok: false }),
+    authenticateAdmin: () => false,
+    isAdminSessionActive: () => false,
+    isOwnerSessionActive: () => false,
+    setAdminSession: () => {},
+    clearSession: () => {},
   };
 })();

@@ -4,98 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
-    <title>SUME Community | Brand New Day</title>
-    <meta
-      name="description"
-      content="Submit ideas, ask questions, and help SUME build a better electric bike experience for Algerian cities."
-    />
-    <link rel="stylesheet" href="styles.css?v=footer-icons" />
-    <script src="backend.js" defer></script>
-    <script src="script.js?v=footer-icons" defer></script>
+    <title>Community | SUME</title>
+    <link rel="stylesheet" href="styles.css?v=my-sume" />
+    <script src="script.js?v=my-sume" defer></script>
   </head>
   <body data-page="community">
     <div class="page-root">
+      <a class="skip-link" href="#main-content" data-i18n="me.skip">Skip to content</a>
       <div data-site-header></div>
-
-      <main class="content-shell">
-        <section class="page-hero reveal">
-          <div class="community-intro">
-            <p class="section-label" data-i18n="community.badge">Community</p>
-            <h1 class="hero-title page-title" data-i18n="community.title">Ideas and questions help SUME get sharper.</h1>
-            <p class="hero-text" data-i18n="community.text">
-              Share what should exist, what should improve, and what riders in Algeria really need.
-            </p>
+      <main class="content-shell editorial-flow" id="main-content" tabindex="-1">
+        <section class="editorial-intro">
+          <h1 class="hero-title page-title" data-i18n="community.badge">Community</h1>
+          <p class="hero-text" data-i18n="prelaunch.communityNote">SUME is developing a short-trip rental service for Algiers. Research and public submissions are not open yet.</p>
+          <div class="hero-actions">
+            <a class="button button-secondary" href="survey.html" data-i18n="survey.badge">Rider survey</a>
+            <a class="button button-secondary" href="models.html" data-i18n="nav.models">Models</a>
           </div>
         </section>
-
-        <section class="section reveal">
-          <article class="content-card">
-            <div class="section-head compact">
-              <p class="section-label" data-i18n="community.formLabel">Submit an idea</p>
-              <h2 data-i18n="community.formTitle">Tell us what would make SUME better.</h2>
-            </div>
-            <form id="community-form" class="form-grid">
-              <div class="field-row">
-                <label class="field">
-                  <span data-i18n="community.nameLabel">Your name</span>
-                  <input type="text" name="name" required data-i18n-placeholder="community.namePlaceholder" placeholder="Name" />
-                </label>
-                <label class="field">
-                  <span data-i18n="community.topicLabel">Topic</span>
-                  <input type="text" name="topic" required data-i18n-placeholder="community.topicPlaceholder" placeholder="Example: station placement" />
-                </label>
-              </div>
-              <label class="field">
-                <span data-i18n="community.messageLabel">Suggestion</span>
-                <textarea
-                  name="message"
-                  rows="6"
-                  required
-                  data-i18n-placeholder="community.messagePlaceholder"
-                  placeholder="Share your idea"
-                ></textarea>
-              </label>
-              <div class="form-actions">
-                <button class="button button-accent" type="submit" data-i18n="community.submit">Add to the board</button>
-              </div>
-            </form>
-          </article>
-        </section>
-
-        <section class="section reveal">
-          <div class="section-head compact-head">
-            <p class="section-label" data-i18n="community.boardLabel">Community board</p>
-            <h2 data-i18n="community.boardTitle">Latest suggestions</h2>
-            <p id="community-count-note" data-i18n="community.boardText">Ideas from the community appear here in real time.</p>
-          </div>
-          <div id="suggestions-list" class="suggestion-list"></div>
-        </section>
-
-        <section class="section reveal">
-          <div class="section-head compact-head">
-            <p class="section-label" data-i18n="community.qaLabel">Q&amp;A</p>
-            <h2 data-i18n="community.qaTitle">Quick answers about SUME.</h2>
-          </div>
+        <section class="editorial-chapter" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title" data-i18n="prelaunch.faq">Frequently asked questions</h2>
           <div class="qa-grid">
-            <details class="qa-card" open>
-              <summary data-i18n="community.qa1Q">Will SUME only offer electric bikes?</summary>
-              <p data-i18n="community.qa1A">The current focus is electric bikes, but rider feedback will help decide how far the offer should expand.</p>
+            <details class="qa-card">
+              <summary data-i18n="prelaunch.isOpen">Can I book a ride?</summary>
+              <p data-i18n="prelaunch.notOpen">No. SUME is still developing the service. Rides and reservations are not available on this website.</p>
             </details>
             <details class="qa-card">
-              <summary data-i18n="community.qa2Q">Will SUME be adapted for Algerian cities?</summary>
-              <p data-i18n="community.qa2A">Yes. Pricing, launch areas, and features are being shaped specifically around Algerian rider habits and city conditions.</p>
+              <summary data-i18n="prelaunch.where">Where is SUME starting?</summary>
+              <p data-i18n="prelaunch.algiers">Algiers is our proposed starting point. Station locations and launch dates have not been announced.</p>
             </details>
             <details class="qa-card">
-              <summary data-i18n="community.qa3Q">Can I help before launch?</summary>
-              <p data-i18n="community.qa3A">Yes. You can answer the survey, submit ideas here, or register support and beta interest through the site.</p>
+              <summary data-i18n="prelaunch.helpQuestion">Can I submit feedback now?</summary>
+              <p data-i18n="prelaunch.noFeedback">Not yet. We intend to open research and feedback when we can collect and handle submissions securely.</p>
             </details>
           </div>
         </section>
       </main>
-
       <div data-site-footer></div>
     </div>
-
-    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
   </body>
 </html>

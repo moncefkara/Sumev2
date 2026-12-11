@@ -4,111 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
-    <title>Support SUME | Brand New Day</title>
-    <meta
-      name="description"
-      content="Support SUME's electric mobility vision through partnerships, funding interest, and pilot program contact."
-    />
-    <link rel="stylesheet" href="styles.css?v=footer-icons" />
-    <script src="backend.js" defer></script>
-    <script src="script.js?v=footer-icons" defer></script>
+    <title>Support SUME | SUME</title>
+    <link rel="stylesheet" href="styles.css?v=my-sume" />
+    <script src="script.js?v=my-sume" defer></script>
   </head>
   <body data-page="support">
     <div class="page-root">
+      <a class="skip-link" href="#main-content" data-i18n="me.skip">Skip to content</a>
       <div data-site-header></div>
-
-      <main class="content-shell editorial-flow">
-        <section class="editorial-intro reveal">
-          <div>
-            <p class="section-label" data-i18n="support.badge">Support SUME</p>
-            <h1 class="hero-title page-title" data-i18n="support.title">Help fund a cleaner and more approachable way to move through the city.</h1>
-            <p class="hero-text" data-i18n="support.text">
-              We are looking for early believers, pilot partners, and strategic support to
-              move SUME from concept to a living urban mobility network.
-            </p>
-          </div>
-        </section>
-
-        <ol class="editorial-chapter editorial-list reveal" role="list">
-          <li>
-            <span class="feature-number" aria-hidden="true">01</span>
-            <div>
-              <h2 data-i18n="support.tier1Title">Early believer</h2>
-              <p data-i18n="support.tier1Text">For people who want to back the concept, follow progress, and help validate demand.</p>
-            </div>
-          </li>
-          <li>
-            <span class="feature-number" aria-hidden="true">02</span>
-            <div>
-              <h2 data-i18n="support.tier2Title">Pilot partner</h2>
-              <p data-i18n="support.tier2Text">For campuses, employers, and local operators interested in testing SUME in real conditions.</p>
-            </div>
-          </li>
-          <li>
-            <span class="feature-number" aria-hidden="true">03</span>
-            <div>
-              <h2 data-i18n="support.tier3Title">Strategic ally</h2>
-              <p data-i18n="support.tier3Text">For investors, sponsors, and institutions who want to support future-ready city mobility.</p>
-            </div>
-          </li>
-        </ol>
-
-        <section class="editorial-chapter reveal">
-          <div class="section-head compact">
-            <p class="section-label" data-i18n="support.formLabel">Funding contact</p>
-            <h2 data-i18n="support.formTitle">Tell us how you'd like to support the project.</h2>
-          </div>
-          <form id="support-form" class="form-grid">
-            <div class="field-row">
-              <label class="field">
-                <span data-i18n="support.nameLabel">Full name</span>
-                <input type="text" name="name" required data-i18n-placeholder="support.namePlaceholder" placeholder="Your name" />
-              </label>
-              <label class="field">
-                <span data-i18n="support.emailLabel">Email</span>
-                <input type="email" name="email" required data-i18n-placeholder="support.emailPlaceholder" placeholder="name@email.com" />
-              </label>
-            </div>
-            <label class="field">
-              <span data-i18n="support.typeLabel">Support type</span>
-              <select name="supportType" required>
-                <option value="" data-i18n="support.typeDefault">Choose support type</option>
-                <option value="angel" data-i18n="support.type.angel">Early believer</option>
-                <option value="partner" data-i18n="support.type.partner">Pilot partner</option>
-                <option value="pilot" data-i18n="support.type.pilot">Strategic ally</option>
-              </select>
-            </label>
-            <label class="field">
-              <span data-i18n="support.messageLabel">How can you help?</span>
-              <textarea
-                name="message"
-                rows="6"
-                required
-                data-i18n-placeholder="support.messagePlaceholder"
-                placeholder="Share your support idea"
-              ></textarea>
-            </label>
-            <div class="form-actions">
-              <button class="button button-accent" type="submit" data-i18n="support.submit">Send support inquiry</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="editorial-chapter reveal">
-          <div class="section-head compact">
-            <p class="section-label" data-i18n="support.directLabel">Direct contact</p>
-            <h2 data-i18n="support.directTitle">Need to reach the team immediately?</h2>
-          </div>
-          <div class="contact-points contact-points-compact">
-            <a href="mailto:partners@sume-mobility.com">partners@sume-mobility.com</a>
-            <a href="tel:+213555111222">+213 555 11 12 22</a>
+      <main class="content-shell editorial-flow" id="main-content" tabindex="-1">
+        <section class="editorial-intro">
+          <h1 class="hero-title page-title" data-i18n="support.badge">Support SUME</h1>
+          <p class="hero-text" data-i18n="prelaunch.supportNote">SUME is not accepting donations, payments, or financial pledges. Learn about the project and the partnerships we are exploring.</p>
+          <div class="hero-actions">
+            <a class="button button-secondary" href="about.html" data-i18n="about.badge">About SUME</a>
+            <a class="button button-secondary" href="partnerships.html" data-i18n="prelaunch.partnerships">Partnerships</a>
           </div>
         </section>
       </main>
-
       <div data-site-footer></div>
     </div>
-
-    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
   </body>
 </html>
