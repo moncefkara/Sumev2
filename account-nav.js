@@ -66,7 +66,11 @@ if (root) {
 
   document.addEventListener('sume:session', ({ detail }) => render(detail));
   new MutationObserver(labels).observe(document.documentElement, { attributeFilter: ['lang'] });
-  const check = () => getAccountSession().then(render, () => render(null));
+  const check = () => getAccountSession().catch(() => render(null));
+  document.addEventListener('sume:session-changed', () => void check());
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void check();
+  });
   window.addEventListener('pageshow', (event) => { if (event.persisted) void check(); });
   void check();
 }

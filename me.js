@@ -143,4 +143,5 @@ document.addEventListener('sume:session', ({ detail }) => {
 });
 byId('retry').addEventListener('click', () => void refresh());
 window.addEventListener('pageshow', (event) => { if (event.persisted) void refresh(); });
+document.addEventListener('sume:session-changed', () => void refresh());
 void refresh();

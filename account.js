@@ -157,6 +157,10 @@ byId('account-cleanup').addEventListener('click', () => {
 const requestedMode = new URLSearchParams(location.search).get('mode');
 if (['login', 'recover'].includes(requestedMode)) showMode(requestedMode);
 
+document.addEventListener('sume:session', ({ detail }) => {
+  if (ready && !busy) render(detail);
+});
+
 try {
   render(await getAccountSession());
   ready = true;
