@@ -8,7 +8,10 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 
 test('retired staff and closed intake pages contain no active collection forms', () => {
   assert.equal(existsSync(new URL('../backend.js', import.meta.url)), false);
-  for (const page of ['admin', 'owner', 'community', 'contact', 'support', 'partnerships', 'survey']) {
+  for (const page of ['admin', 'owner', 'me', 'account', 'account-link', 'staff-access']) {
+    assert.equal(existsSync(new URL(`../${page}.html`, import.meta.url)), false, page);
+  }
+  for (const page of ['community', 'contact', 'support', 'partnerships', 'survey', 'membership']) {
     const html = read(`${page}.html`);
     const activeMarkup = html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, '');
     assert.doesNotMatch(activeMarkup, /<form\b|backend\.js|leaflet/i, page);

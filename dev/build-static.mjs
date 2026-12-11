@@ -2,10 +2,9 @@ import { lstat, copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises
 import { dirname } from 'node:path';
 
 export const publicFiles = [
-  'about.html', 'account.html', 'account-link.html', 'admin.html', 'community.html',
-  'contact.html', 'index.html', 'me.html', 'membership.html', 'models.html', 'owner.html', 'partnerships.html', 'support.html', 'survey.html',
-  'account.js', 'account-api.js', 'account-link.js', 'account-nav.js', 'me.js', 'password-policy.js', 'models-showcase.js',
-  'script.js', 'styles.css', 'dev/legacy-storage-cleanup.mjs', 'staff-access.html', 'staff-access.js',
+  '404.html', 'about.html', 'community.html', 'contact.html', 'index.html',
+  'membership.html', 'models.html', 'partnerships.html', 'support.html', 'survey.html',
+  'models-showcase.js', 'script.js', 'styles.css',
   ...[
     'algiers-stations-map.png', 'classico-bike.png', 'download-on-the-app-store.svg',
     'electro-bike.png', 'get-it-on-google-play.png', 'glide-scooter.png', 'landing-hero-bike.png',
@@ -43,4 +42,4 @@ for (const entry of publicFiles) {
 }
 const candidate = process.env.VERCEL_GIT_COMMIT_SHA || '';
 const commit = /^[a-f0-9]{40}$/i.test(candidate) ? candidate : 'local';
-await writeFile('dist/build-info.json', JSON.stringify({ release: 'website-1.0', commit }) + '\n');
+await writeFile('dist/build-info.json', JSON.stringify({ release: 'website-1.0-interim', commit }) + '\n');

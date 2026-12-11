@@ -818,18 +818,6 @@ Object.assign(TRANSLATIONS.en, {
   'landing.fleetGlide': 'E-scooter',
   'landing.homeAbout': 'About Us',
   'nav.downloadApp': 'Download App',
-  'nav.riderAccount': 'Sign Up',
-  'account.title': 'SUME account',
-  'account.appLink': 'Explore the SUME app',
-  'account.login': 'Log In',
-  'account.email': 'Email',
-  'account.password': 'Password',
-  'account.create': 'Create rider account',
-  'account.signedIn': 'Signed in',
-  'account.logout': 'Log Out',
-  'account.invalid': 'Incorrect email or password.',
-  'account.unavailable': 'This email cannot be registered. Try logging in.',
-  'account.storageError': 'Account access is unavailable in this browser.',
   'landing.heroPhoto': 'SUME bikes and scooter on the Algiers waterfront',
   'landing.appLabel': 'App preview',
   'landing.appTitle': 'All of SUME, in your pocket.',
@@ -879,18 +867,6 @@ Object.assign(TRANSLATIONS.fr, {
   'landing.fleetGlide': 'Trottinette électrique',
   'landing.homeAbout': 'À propos de nous',
   'nav.downloadApp': 'Télécharger l’application',
-  'nav.riderAccount': 'Inscription',
-  'account.title': 'Compte SUME',
-  'account.appLink': 'Découvrir l’application SUME',
-  'account.login': 'Connexion',
-  'account.email': 'Adresse e-mail',
-  'account.password': 'Mot de passe',
-  'account.create': 'Créer un compte',
-  'account.signedIn': 'Connecté',
-  'account.logout': 'Déconnexion',
-  'account.invalid': 'Adresse e-mail ou mot de passe incorrect.',
-  'account.unavailable': 'Cette adresse ne peut pas être inscrite. Essayez de vous connecter.',
-  'account.storageError': 'L’accès au compte est indisponible dans ce navigateur.',
   'landing.heroPhoto': 'Vélos et trottinette SUME sur le front de mer d’Alger',
   'footer.title': 'Un nouveau jour pour la mobilité urbaine.',
   'footer.text': 'Un avenir plus propre, plus calme et plus accessible pour les vélos électriques dans les villes algériennes.',
@@ -1009,18 +985,6 @@ Object.assign(TRANSLATIONS.ar, {
   'landing.fleetGlide': 'سكوتر كهربائي',
   'landing.homeAbout': 'من نحن',
   'nav.downloadApp': 'حمّل التطبيق',
-  'nav.riderAccount': 'إنشاء حساب',
-  'account.title': 'حساب SUME',
-  'account.appLink': 'تعرّف على تطبيق SUME',
-  'account.login': 'تسجيل الدخول',
-  'account.email': 'البريد الإلكتروني',
-  'account.password': 'كلمة المرور',
-  'account.create': 'إنشاء حساب راكب',
-  'account.signedIn': 'تم تسجيل الدخول',
-  'account.logout': 'تسجيل الخروج',
-  'account.invalid': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
-  'account.unavailable': 'لا يمكن تسجيل هذا البريد الإلكتروني. جرّب تسجيل الدخول.',
-  'account.storageError': 'الوصول إلى الحساب غير متاح في هذا المتصفح.',
   'landing.heroPhoto': 'دراجات وسكوتر SUME على الواجهة البحرية للجزائر العاصمة',
   'nav.contact': 'تواصل معنا',
   'nav.supportAction': 'ادعمنا',
@@ -1079,7 +1043,6 @@ Object.assign(TRANSLATIONS.ar, {
 });
 
 Object.assign(TRANSLATIONS.fr, {
-  'nav.riderAccount': 'Créer un compte',
   'landing.homeAbout': 'Qui sommes-nous ?',
   'landing.fleetTitle': 'Découvrez les vélos et trottinettes SUME',
   'landing.appTitle': 'SUME à portée de main',
@@ -1177,48 +1140,16 @@ Object.assign(TRANSLATIONS.ar, {
   'survey.betaHint': 'جرّب SUME مبكرًا وشاركنا رأيك قبل الإطلاق.',
 });
 
-const accountCopy = {
-  'me.title': ['My SUME', 'Mon compte SUME', 'حسابي في SUME'],
-  'me.access': ['Account', 'Compte', 'الحساب'],
+const prelaunchCopy = {
   'me.skip': ['Skip to content', 'Aller au contenu', 'انتقل إلى المحتوى'],
-  'me.loading': ['Checking your session…', 'Vérification de votre session…', 'جارٍ التحقق من جلستك…'],
-  'me.signedOut': ['Log in to view your rider profile.', 'Connectez-vous pour consulter votre profil.', 'سجّل الدخول للاطّلاع على ملفك الشخصي.'],
-  'me.unavailable': ['Your account is unavailable right now.', 'Votre compte est temporairement indisponible.', 'حسابك غير متاح حاليًا.'],
-  'me.retry': ['Try again', 'Réessayer', 'أعد المحاولة'],
-  'me.sections': ['Account sections', 'Rubriques du compte', 'أقسام الحساب'],
-  'me.profile': ['My profile', 'Mon profil', 'ملفي الشخصي'],
-  'me.security': ['Account security', 'Sécurité du compte', 'أمان الحساب'],
-  'me.appearance': ['Appearance', 'Apparence', 'المظهر'],
   'me.membership': ['Membership', 'Abonnement', 'الاشتراك'],
-  'me.privacy': ['Privacy', 'Confidentialité', 'الخصوصية'],
-  'me.help': ['Help and support', 'Aide et assistance', 'المساعدة والدعم'],
-  'me.name': ['Display name', 'Nom affiché', 'اسم العرض'],
-  'me.email': ['Verified email', 'Adresse e-mail vérifiée', 'البريد الإلكتروني المؤكّد'],
-  'me.noName': ['Not set', 'Non renseigné', 'لم يُحدَّد'],
-  'me.edit': ['Edit display name', 'Modifier le nom affiché', 'تعديل اسم العرض'],
-  'me.save': ['Save', 'Enregistrer', 'حفظ'],
-  'me.cancel': ['Cancel', 'Annuler', 'إلغاء'],
-  'me.password': ['Change password', 'Modifier le mot de passe', 'تغيير كلمة المرور'],
-  'me.language': ['Language on this device', 'Langue sur cet appareil', 'اللغة على هذا الجهاز'],
-  'me.theme': ['Theme on this device', 'Thème sur cet appareil', 'المظهر على هذا الجهاز'],
-  'me.system': ['System theme', 'Thème du système', 'مظهر النظام'],
-  'me.light': ['Light', 'Clair', 'فاتح'],
-  'me.dark': ['Dark', 'Sombre', 'داكن'],
   'me.comingSoon': ['Coming soon. No membership or billing is active.', 'Bientôt disponible. Aucun abonnement ni paiement actif.', 'قريبًا. لا توجد اشتراكات أو مدفوعات نشطة.'],
-  'me.noMarketing': ['SUME does not collect marketing preferences here yet.', 'SUME ne recueille pas encore de préférences marketing ici.', 'لا تجمع SUME تفضيلات التسويق هنا حاليًا.'],
-  'me.cleanup': ['Clear old browser data', 'Effacer les anciennes données du navigateur', 'حذف بيانات المتصفح القديمة'],
-  'me.delete': ['Delete account', 'Supprimer le compte', 'حذف الحساب'],
-  'me.failed': ['Something went wrong. Try again.', 'Une erreur est survenue. Réessayez.', 'حدث خطأ. حاول مرة أخرى.'],
-  'me.saved': ['Display name saved.', 'Nom affiché enregistré.', 'تم حفظ اسم العرض.'],
-  'me.invalidName': ['Use a display name between 1 and 80 characters.', 'Saisissez un nom de 1 à 80 caractères.', 'اختر اسم عرض من حرف واحد إلى 80 حرفًا.'],
   'prelaunch.intro': ['Short-term bicycle and electric scooter rentals, in development for Algiers.', 'Un service de location de vélos et de trottinettes électriques de courte durée, en préparation à Alger.', 'نعمل على تطوير خدمة لتأجير الدراجات الهوائية والسكوترات الكهربائية لفترات قصيرة في الجزائر العاصمة.'],
   'prelaunch.appLink': ['Download App', 'Télécharger l’application', 'تحميل التطبيق'],
   'prelaunch.app': ['The planned SUME app will handle finding and renting vehicles.', 'La future application SUME permettra de trouver et de louer un véhicule.', 'سيساعدك تطبيق SUME على العثور على مركبة واستئجارها.'],
   'prelaunch.appUnavailable': ['The SUME app is not available yet. These links open the stores, not a SUME listing.', 'L’application SUME n’est pas encore disponible. Ces liens ouvrent les boutiques, pas une fiche SUME.', 'تطبيق SUME غير متاح بعد. تفتح هذه الروابط المتاجر، ولا تؤدّي إلى صفحة للتطبيق.'],
   'prelaunch.apple': ['Browse the App Store', 'Parcourir l’App Store', 'تصفّح App Store'],
   'prelaunch.google': ['Search Google Play', 'Rechercher dans Google Play', 'ابحث في Google Play'],
-  'prelaunch.staffMoved': ['Staff sign-in has moved. Access requires a verified staff account.', 'L’accès équipe a changé. Un compte équipe vérifié est nécessaire.', 'انتقلت صفحة دخول الفريق. يلزم حساب فريق مؤكّد.'],
-  'prelaunch.staffAccess': ['Staff access', 'Accès équipe', 'دخول الفريق'],
   'me.changeTheme': ['Change theme', 'Changer de thème', 'غيّر المظهر'],
   'prelaunch.community': ['Follow the project', 'Suivre le projet', 'تابع المشروع'],
   'prelaunch.pilot': ['Proposed pilot', 'Projet pilote envisagé', 'مشروع تجريبي مقترح'],
@@ -1250,20 +1181,11 @@ const accountCopy = {
   'prelaunch.footer': ['SUME is an Algerian micromobility startup preparing a short-trip rental service.', 'SUME est une jeune entreprise algérienne de micromobilité qui prépare un service de location pour les courts trajets.', 'SUME شركة جزائرية ناشئة في مجال التنقّل الخفيف، تُحضّر خدمة تأجير للمشاوير القصيرة.'],
 };
 ['en', 'fr', 'ar'].forEach((language, index) => {
-  for (const [key, values] of Object.entries(accountCopy)) TRANSLATIONS[language][key] = values[index];
-});
-
-document.addEventListener('sume:account-copy', ({ detail }) => {
-  const { node, key } = detail;
-  node.dataset.i18n = key;
-  node.textContent = translate(key);
+  for (const [key, values] of Object.entries(prelaunchCopy)) TRANSLATIONS[language][key] = values[index];
 });
 
 document.addEventListener('DOMContentLoaded', () => {
   renderSiteChrome();
-  void import('./account-nav.js').catch(() => {
-    document.querySelectorAll('[data-session-link]').forEach((link) => { link.hidden = false; });
-  });
   applySavedPreferences();
   bindControls();
   bindBikeComparison();
@@ -1298,7 +1220,6 @@ function renderSiteChrome() {
             ${renderNavLink('community.html', 'community', 'nav.community', 'Community', page)}
             ${renderNavLink('about.html', 'about', 'nav.about', 'About', page)}
             <a class="nav-link nav-link--landing nav-mobile-action" href="${appHref}" data-i18n="prelaunch.appLink">Download App</a>
-            <a class="nav-link nav-link--landing nav-mobile-action" href="account.html" data-session-link data-i18n="me.access" hidden>Account</a>
           </nav>
           <div class="nav-right nav-right--landing">
             <div class="control-strip control-strip--simple">
@@ -1322,23 +1243,6 @@ function renderSiteChrome() {
               </button>
             </div>
             <a class="button button-accent support-button" href="${appHref}" data-i18n="prelaunch.appLink">Download App</a>
-            <a class="button button-secondary nav-account-button" href="account.html" data-session-link data-i18n="me.access" hidden>Account</a>
-            <div class="account-disclosure" data-account-disclosure>
-              <span class="account-disclosure__slot" data-session-loading aria-hidden="true"></span>
-              <button class="button button-secondary account-disclosure__trigger" type="button" data-account-trigger aria-expanded="false" aria-controls="site-account" data-i18n-aria-label="me.title" aria-label="My SUME" hidden>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg>
-              </button>
-              <div class="account-disclosure__panel" id="site-account" data-account-panel hidden>
-                <a href="me.html#profile" data-rider-link data-i18n="me.profile">My profile</a>
-                <a href="account.html#account-session" data-i18n="me.security">Account security</a>
-                <a href="me.html#language" data-rider-link data-i18n="nav.language">Language</a>
-                <a href="me.html#appearance" data-rider-link data-i18n="me.appearance">Appearance</a>
-                <a href="me.html#membership" data-rider-link data-i18n="me.membership">Membership</a>
-                <a href="contact.html" data-i18n="me.help">Help and support</a>
-                <button type="button" data-nav-logout data-i18n="account.logout">Log Out</button>
-                <p role="status" class="account-disclosure__error" data-nav-error hidden data-i18n="me.failed">Something went wrong. Try again.</p>
-              </div>
-            </div>
           </div>
         </div>
       </header>
