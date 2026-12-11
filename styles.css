@@ -5588,19 +5588,19 @@ html[data-theme="light"] .app-secondary-button {
 .model-image--classico {
   background-image:
     linear-gradient(180deg, rgba(5, 14, 24, 0.04), rgba(5, 14, 24, 0.18)),
-    url("./assets/model-classico.png");
+    url("./assets/classico-bike.png");
 }
 
 .model-image--electro {
   background-image:
     linear-gradient(180deg, rgba(5, 14, 24, 0.04), rgba(5, 14, 24, 0.18)),
-    url("./assets/model-electro.png");
+    url("./assets/electro-bike.png");
 }
 
 .model-image--glide {
   background-image:
     linear-gradient(180deg, rgba(5, 14, 24, 0.04), rgba(5, 14, 24, 0.18)),
-    url("./assets/model-glide.png");
+    url("./assets/glide-scooter.png");
 }
 
 .app-product-hero {
@@ -8710,7 +8710,17 @@ html[dir="rtl"] .station-slide figcaption {
 .landing-intro { max-inline-size: 30ch; color: #fff; font-size: 1rem; line-height: 1.45; text-shadow: 0 1px 5px #000; }
 #faq { scroll-margin-block-start: 96px; }
 
+body[data-page="home"] main.landing-shell { width: 100%; }
+.landing-shell > .landing-hero { width: 100%; margin-inline: 0; }
+.landing-shell > .landing-section {
+  width: min(1320px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.landing-app-copy .landing-store-links { margin-block-start: 14px; }
+.landing-store-link { min-height: 44px; }
+
 @media (max-width: 640px) {
+  .landing-shell > .landing-section { width: calc(100% - 28px); }
   .me-shell h1 { font-size: 2.125rem; }
   .me-layout, .me-profile-data { grid-template-columns: minmax(0, 1fr); }
   .me-layout { gap: 14px; }

@@ -3,181 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
-    <title>SUME Owner Console | Brand New Day</title>
-    <meta
-      name="description"
-      content="Owner-only SUME console for managing admin access and reviewing stored rider demand data."
-    />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=footer-icons" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-    <script src="backend.js" defer></script>
-    <script src="script.js?v=footer-icons" defer></script>
+    <meta name="robots" content="noindex" />
+    <title>Staff access | SUME</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js?v=prelaunch" defer></script>
   </head>
-  <body data-page="owner">
+  <body>
     <div class="page-root">
       <div data-site-header></div>
-
-      <main class="content-shell">
-        <section class="page-hero reveal">
-          <div class="page-header-card">
-            <p class="section-label" data-i18n="owner.badge">Owner console</p>
-            <h1 class="hero-title page-title" data-i18n="owner.title">Private SUME control for admin access and demand review.</h1>
-            <p class="hero-text" data-i18n="owner.text">
-              Sign in with the owner credentials to manage admin accounts and review the same data visible in the standard admin dashboard.
-            </p>
-          </div>
-        </section>
-
-        <section class="section reveal">
-          <div class="two-column admin-layout">
-            <article id="admin-login-card" class="content-card">
-              <div class="section-head compact">
-                <p class="section-label" data-i18n="owner.loginLabel">Owner login</p>
-                <h2 data-i18n="owner.loginTitle">Access the private SUME console</h2>
-              </div>
-              <p>Owner sign-in is unavailable in this prototype.</p>
-              <form id="admin-login-form" class="form-grid is-hidden" method="post">
-                <label class="field">
-                  <span data-i18n="admin.emailLabel">Email</span>
-                  <input type="email" name="email" required autocomplete="username" />
-                </label>
-                <label class="field">
-                  <span data-i18n="admin.passwordLabel">Password</span>
-                  <input type="password" name="password" required autocomplete="current-password" />
-                </label>
-                <div class="form-actions">
-                  <button class="button button-accent" type="submit" data-i18n="owner.submit">Log in</button>
-                </div>
-              </form>
-            </article>
-
-            <article id="admin-dashboard" class="content-card admin-dashboard is-hidden">
-              <div class="admin-toolbar">
-                <div>
-                  <p class="section-label" data-i18n="owner.dashboardLabel">Owner dashboard</p>
-                  <h2 data-i18n="owner.dashboardTitle">Private SUME activity overview</h2>
-                </div>
-                <button id="admin-logout" class="button button-secondary" type="button" data-i18n="admin.logout">Log out</button>
-              </div>
-              <div class="grid-3 dashboard-metrics">
-                <article class="feature-card compact-card">
-                  <span data-i18n="admin.metric1">Survey responses</span>
-                  <strong id="admin-survey-count">0</strong>
-                </article>
-                <article class="feature-card compact-card">
-                  <span data-i18n="admin.metric2">Support leads</span>
-                  <strong id="admin-support-count">0</strong>
-                </article>
-                <article class="feature-card compact-card">
-                  <span data-i18n="admin.metric3">Community ideas</span>
-                  <strong id="admin-suggestion-count">0</strong>
-                </article>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="owner-access-panel" class="section reveal is-hidden">
-          <article class="content-card">
-            <div class="section-head compact">
-              <p class="section-label" data-i18n="owner.accessLabel">Admin access</p>
-              <h2 data-i18n="owner.accessTitle">Add email and password combinations for the admin page.</h2>
-            </div>
-            <form id="owner-access-form" class="form-grid">
-              <div class="field-row">
-                <label class="field">
-                  <span data-i18n="admin.emailLabel">Email</span>
-                  <input type="email" name="email" required placeholder="name@example.com" />
-                </label>
-                <label class="field">
-                  <span data-i18n="owner.passwordLabel">Password</span>
-                  <input type="password" name="password" required autocomplete="new-password" placeholder="Create a password" />
-                </label>
-              </div>
-              <div class="form-actions">
-                <button class="button button-accent" type="submit" data-i18n="owner.addAdmin">Add admin access</button>
-              </div>
-            </form>
-            <p id="owner-access-status" class="status-box" data-i18n="owner.idleStatus">Owner access is ready.</p>
-            <div id="owner-access-list" class="dashboard-list"></div>
-          </article>
-        </section>
-
-        <section id="admin-data-panels" class="section reveal is-hidden">
-          <article class="content-card admin-map-card">
-            <div class="section-head compact">
-              <p class="section-label" data-i18n="admin.mapLabel">Demand map</p>
-              <h2 data-i18n="admin.mapTitle">Most chosen places within a 0.5 km radius.</h2>
-            </div>
-            <p class="map-note" data-i18n="admin.mapText">
-              This map groups rider-selected points into hotspots when they fall within 500 meters of each other.
-            </p>
-            <div class="admin-map-shell">
-              <div id="admin-hotspot-map" class="admin-hotspot-map" aria-label="Owner hotspot map for survey points"></div>
-            </div>
-            <div class="admin-map-stats">
-              <div class="admin-map-stat">
-                <span data-i18n="admin.mapZones">Hotspot zones</span>
-                <strong id="admin-hotspot-zone-count">0</strong>
-              </div>
-              <div class="admin-map-stat">
-                <span data-i18n="admin.mapVotes">Mapped picks</span>
-                <strong id="admin-hotspot-vote-count">0</strong>
-              </div>
-              <div class="admin-map-stat">
-                <span data-i18n="admin.mapPeak">Strongest zone</span>
-                <strong id="admin-hotspot-peak">0</strong>
-              </div>
-            </div>
-            <p id="admin-hotspot-status" class="status-box" data-i18n="admin.mapEmpty">
-              No mapped survey points yet.
-            </p>
-            <div id="admin-hotspot-list" class="map-point-list" aria-live="polite"></div>
-          </article>
-
-          <div class="admin-insight-block">
-            <div class="section-head compact-head">
-              <p class="section-label" data-i18n="admin.insightLabel">Rider demand</p>
-              <h2 data-i18n="admin.insightTitle">What riders want most and least.</h2>
-            </div>
-            <div id="admin-insights" class="insight-grid"></div>
-          </div>
-        </section>
-
-        <section class="section reveal is-hidden" id="admin-data-lists">
-          <div class="dashboard-grid">
-            <article class="content-card">
-              <div class="section-head compact">
-                <p class="section-label" data-i18n="admin.responsesLabel">Responses</p>
-                <h2 data-i18n="admin.responsesTitle">Survey submissions</h2>
-              </div>
-              <div id="admin-surveys" class="dashboard-list"></div>
-            </article>
-
-            <article class="content-card">
-              <div class="section-head compact">
-                <p class="section-label" data-i18n="admin.supportersLabel">Supporters</p>
-                <h2 data-i18n="admin.supportersTitle">Funding and partnership leads</h2>
-              </div>
-              <div id="admin-supporters" class="dashboard-list"></div>
-            </article>
-
-            <article class="content-card">
-              <div class="section-head compact">
-                <p class="section-label" data-i18n="admin.ideasLabel">Ideas</p>
-                <h2 data-i18n="admin.ideasTitle">Community suggestion feed</h2>
-              </div>
-              <div id="admin-suggestions" class="dashboard-list"></div>
-            </article>
-          </div>
-        </section>
+      <main class="content-shell editorial-flow">
+        <h1 class="hero-title page-title" data-i18n="prelaunch.staffAccess">Staff access</h1>
+        <p data-i18n="prelaunch.staffMoved">Staff sign-in has moved. Access requires a verified staff account.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="account.html?mode=login" data-i18n="account.login">Log In</a>
+          <a class="button button-secondary" href="staff-access.html#owner" data-i18n="prelaunch.staffAccess">Staff access</a>
+        </div>
       </main>
-
       <div data-site-footer></div>
     </div>
-
-    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
   </body>
 </html>

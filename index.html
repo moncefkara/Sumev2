@@ -10,14 +10,13 @@
       content="Explore SUME bikes, scooters, and planned stations in Algiers."
     />
     <link rel="stylesheet" href="styles.css?v=hero-cover" />
-    <script src="backend.js" defer></script>
     <script src="script.js?v=footer-icons" defer></script>
   </head>
   <body data-page="home">
     <div class="page-root">
       <div data-site-header></div>
 
-      <main class="content-shell landing-shell">
+      <main class="content-shell landing-shell" id="main-content">
         <section class="landing-hero" id="accueil" aria-labelledby="home-title">
           <img
             class="landing-hero-photo landing-hero-photo--night"
@@ -80,10 +79,18 @@
 
         <section class="landing-section landing-app reveal" id="app">
           <div class="landing-app-copy">
-            <p class="section-label" data-i18n="landing.appLabel">App preview</p>
+            <p class="section-label" data-i18n="prelaunch.appLink">Download App</p>
             <h2 data-i18n="landing.appTitle">All of SUME, in your pocket.</h2>
-            <p data-i18n="prelaunch.app">The planned SUME app will handle finding and renting vehicles. It is not available to download yet.</p>
-            <a class="button button-secondary" href="community.html" data-i18n="prelaunch.community">Follow the project</a>
+            <p data-i18n="prelaunch.app">The planned SUME app will handle finding and renting vehicles.</p>
+            <div class="landing-store-links">
+              <a class="landing-store-link" href="https://apps.apple.com/dz/iphone" data-i18n-aria-label="prelaunch.apple" aria-label="Browse the App Store">
+                <img src="assets/download-on-the-app-store.svg" alt="" width="120" height="40" />
+              </a>
+              <a class="landing-store-link landing-store-link--play" href="https://play.google.com/store/search?q=SUME%20Mobility&amp;c=apps" data-i18n-aria-label="prelaunch.google" aria-label="Search Google Play">
+                <img src="assets/get-it-on-google-play.png" alt="" width="155" height="60" />
+              </a>
+            </div>
+            <p class="landing-store-note" data-i18n="prelaunch.appUnavailable">The SUME app is not available yet. These links open the stores, not a SUME listing.</p>
           </div>
 
           <div class="landing-brand-phone">

@@ -1,36 +1,36 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { handleAuth } from '../server/sume-auth.mjs';
 
-test('declining cleanup cannot restore legacy login, sessions, or role assignment', () => {
-  const stored = new Map([
-    ['sume_admin_session', 'true'],
-    ['sume_admin_session_v2', 'true'],
-    ['sume_owner_session', 'true'],
-    ['sume_rider_session', '"rider@example.test"'],
-    ['sume_admin_accounts', '[{"email":"admin@example.test","password":"synthetic"}]'],
-  ]);
-  const reads = [];
-  const storage = {
-    getItem(key) { reads.push(key); return stored.get(key); },
-    setItem(key, value) { stored.set(key, value); },
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('retired staff and closed intake pages contain no active collection forms', () => {
+  assert.equal(existsSync(new URL('../backend.js', import.meta.url)), false);
+  for (const page of ['admin', 'owner', 'community', 'contact', 'support', 'partnerships', 'survey']) {
+    const html = read(`${page}.html`);
+    const activeMarkup = html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, '');
+    assert.doesNotMatch(activeMarkup, /<form\b|backend\.js|leaflet/i, page);
+  }
+  assert.match(read('survey.html'), /<template id="survey-draft">[\s\S]+id="survey-map"/);
+  assert.doesNotMatch(read('script.js'), /SumeBackend|authenticateAdmin|sume_(?:admin|owner|rider|surveys|suggestions|supporters|contacts)/);
+});
+
+test('server sessions ignore retired browser flags without sending upstream traffic', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => { throw new Error('unexpected upstream request'); });
+  const origin = 'https://localhost:4443';
+  const env = {
+    SUME_APP_ORIGIN: origin, SUME_AUTH_PROJECT_URL: 'http://127.0.0.1:54321',
+    SUME_AUTH_PUBLISHABLE_KEY: 'sb_publishable_fixture', SUME_AUTH_SERVER_KEY: 'sb_secret_fixture',
+    SUME_LOCAL_AUTH_TEST: '1',
+    SUME_SESSION_ENCRYPTION_KEY: randomBytes(32).toString('base64url'),
+    SUME_RATE_SECRET: randomBytes(32).toString('base64url'),
   };
-  const sandbox = { window: {}, localStorage: storage, sessionStorage: storage };
-  runInNewContext(readFileSync(new URL('../backend.js', import.meta.url), 'utf8'), sandbox);
-  const backend = sandbox.window.SumeBackend;
-  backend.initialize();
-  backend.setAdminSession(true);
-  assert.equal(backend.isAdminSessionActive(), false);
-  assert.equal(backend.isOwnerSessionActive(), false);
-  assert.equal(backend.authenticateAdmin('admin@example.test', 'synthetic'), false);
-  assert.equal(backend.addAdminCredential({ email: 'admin@example.test', password: 'synthetic' }).ok, false);
-  assert.equal(backend.getRiderSession, undefined);
-  assert.equal(backend.registerRider, undefined);
-  assert.deepEqual(reads, ['sume_surveys']);
-  assert.equal(stored.get('sume_admin_session_v2'), 'true');
-  assert.equal(backend.isSurveyIntakeOpen(), false);
-  const before = stored.get('sume_surveys');
-  assert.equal(backend.submitSurvey({ email: 'synthetic@example.test' }).ok, false);
-  assert.equal(stored.get('sume_surveys'), before);
+  const headers = { Cookie: 'sume_admin_session=true; sume_owner_session=true; sume_rider_session=fixture' };
+  const session = await handleAuth(new Request(`${origin}/api/auth?action=session`, { headers }), env);
+  assert.equal((await session.json()).stage, 'signed_out');
+  const profile = await handleAuth(new Request(`${origin}/api/auth?action=profile`, { headers }), env);
+  assert.equal(profile.status, 401);
+  assert.equal(globalThis.fetch.mock.callCount(), 0);
 });
